@@ -1,0 +1,1079 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\PV}{\mathrm{P.V.}}
+\newcommand{\LR}{\mathrm{LR}}
+\newcommand{\HKNS}{\mathrm{HKNS}}
+\newcommand{\CCB}{\mathrm{CCB}}
+\newcommand{\KG}{\mathrm{KG}}
+\newcommand{\TFIM}{\mathrm{TFIM}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\opt}{\mathrm{opt}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\avg}{\mathrm{avg}}
+\newcommand{\Gauss}{\mathrm{Gauss}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{\bfseries Pythagorean Exponential Clustering, Minkowski Spacetime Decay,\\
+and Sharp Power-Law Bounds for Gapped Quantum Many-Body Systems\\
+via the Cauchy--Carleman--Bessel Contour}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the classical exponential clustering theorems of Hastings and Koma (2006) and Nachtergaele and Sims (2006), a spectral gap $\Delta > 0$ above the ground state of a quantum lattice Hamiltonian together with a Lieb--Robinson bound $\|[A(t), B]\|_{\op} \le C\|A\|\|B\|(e^{\mu v |t|} - 1)e^{-\mu r}$ implies exponential decay of connected equal-time correlations with correlation length $\xi_{\HKNS} = \frac{2v}{\Delta} + \frac{1}{\mu}$.
+In the continuum and near-critical limit $\Delta / (\mu v) \to 0$, this bound loses an exact factor of $2$ relative to the relativistic Klein--Gordon and Fredenhagen value $v/\Delta$, an obstruction enforced by Hardy's uncertainty principle on the bilateral Gaussian filter used in Fourier-based proofs.
+Here we replace the Gaussian filter by an exact contour identity on the cut complex plane $\Omega_T = \C \setminus ((-\infty, -T] \cup [T, \infty))$ driven by the Cauchy--Carleman--Bessel kernel $K_{T,\Delta,s}(z) = \exp(\Delta\sqrt{T^2 - z^2})/((z - s)\sqrt{T^2 - z^2})$, proved via displaced-pole residues, Poisson-kernel limits, and Lebesgue dominated convergence without requiring boundedness of the Hamiltonian.
+From this single mechanism we establish four non-asymptotic theorems.
+First (Theorem~\ref{thm:pythagorean}), for any arbitrarily degenerate gapped ground space $P_0 = \ker(H - E_0)$ (without uniqueness or commutation $A P_0 B = B P_0 A$), the symmetrized connected correlation $\cC_{\sym}(A, B)$ decays with the Pythagorean correlation length $\xi_{\opt} = \sqrt{(v/\Delta)^2 + (1/\mu)^2}$ and asymptotic prefactor $M_{\avg} \le \|A\|\|B\|$, strictly improving $\xi_{\HKNS}$ across all $(\Delta, \mu, v) \in (0, \infty)^3$ by a factor in $(1, \sqrt{5}]$ (attaining $\sqrt{5}$ uniquely at $\mu v/\Delta = 2$ and converging to $2$ as $\Delta/(\mu v) \to 0$), reducing directly to Fredenhagen's optimal relativistic constant $1$ as $\mu \to \infty$, and extending to quasi-degenerate topological bands of width $W > 0$ (Corollary~\ref{cor:band}).
+Second (Theorem~\ref{thm:sharpness}), we prove the exact piecewise Gaussian--Hardy barrier within the bilateral Gaussian-filter model, $\sup_{\alpha, T > 0} E_{\Gauss}(\alpha, T) = \mu r/(1+\rho^2)$ for $\rho = \mu v/\Delta \le 1$ and $\Delta r/(2v)$ for $\rho > 1$ (strictly beaten by our Pythagorean rate for every $\rho > 0$), and establish exact saturation of the constant $1$ in $v/\Delta$ via the 1D lattice Klein--Gordon Weyl algebra, spatially mollified $(1+1)$D Wightman--Bessel correlators, and a 1D transverse-field Ising benchmark.
+Third (Theorem~\ref{thm:spacetime}), shifting the pole to $s \in (-T_*, T_*)$ yields Minkowski spacetime clustering $\exp\bigl(-\frac{\Delta}{v_{\eff}}\sqrt{r^2 - v_{\eff}^2 s^2}\bigr)$ with effective light-cone velocity $v_{\eff} = \sqrt{v^2 + (\Delta/\mu)^2}$ throughout the entire exterior cone $|s| < r/v_{\eff}$.
+Fourth (Theorem~\ref{thm:longrange}), the same contour raises the Hastings--Koma long-range power-law clustering exponent from $\alpha_{\mathrm{HK}} = \frac{\Delta}{\Delta + 2v}\alpha$ to the Pythagorean exponent $\alpha_{\eff} = \frac{\Delta}{\sqrt{\Delta^2 + v^2}}\alpha$ (again gaining up to $\sqrt{5}$), preserves the exact exponent $r^{-\alpha}$ up to $(\log r)^{\gamma/2}$ under linear-cone algebraic tails $|t|^\gamma/r^\alpha$, and achieves the same Pythagorean gain for stretched-exponential interactions $e^{-\mu r^\eta}$.
+Integer-arithmetic shadows of all 22 homogeneous polynomial cores are formally verified in standalone pure-\texttt{Init} Lean~4.36.0 (axioms strictly in $\{\texttt{propext}, \texttt{Quot.sound}\}$, zero Mathlib), accompanied by zero-float symbolic verification, 75-digit interval arithmetic, and exact many-body benchmarks at \url{https://github.com/lluiseriksson/pythagorean-exponential-clustering-lean4} (tag \texttt{v1.0.0}).
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+A foundational theorem of quantum many-body physics asserts that a strictly positive spectral gap $\Delta > 0$ above the ground state forces connected spatial correlations to decay exponentially with distance.
+In relativistic quantum field theory, strict Einstein locality ($[A(t), B] = 0$ for $|t| < r/c$) enabled Fredenhagen~\cite{Fredenhagen1985} to prove the sharp cluster bound
+\begin{equation}
+\label{eq:fredenhagen}
+\bigl|\langle \Omega | A B | \Omega \rangle - \langle \Omega | A | \Omega \rangle \langle \Omega | B | \Omega \rangle\bigr|
+\le \frac{M_+ + M_-}{2}\, \exp\!\left(-\frac{\Delta}{c}\, r\right),
+\end{equation}
+where $M_+ = \|(I - P_0)A^*\Omega\|\|(I - P_0)B\Omega\|$ and $M_- = \|(I - P_0)B^*\Omega\|\|(I - P_0)A\Omega\|$, with exact constant $1$ and exact Compton inverse correlation length $\Delta/c$.
+In non-relativistic quantum lattice systems, strict light cones are absent.
+In their landmark papers, Hastings~\cite{Hastings2004}, Hastings and Koma~\cite{HastingsKoma2006} (Theorems~1 and~2), and Nachtergaele and Sims~\cite{NachtergaeleSims2006} (Theorem~2; see also Nachtergaele, Ogata, and Sims~\cite{NachtergaeleOgataSims2006} and the review~\cite{NachtergaeleSimsYoung2019}) replaced Einstein locality by the Lieb--Robinson bound~\cite{LiebRobinson1972}
+\begin{equation}
+\label{eq:lr-exp}
+\|[A(t), B]\|_{\op} \le C \|A\|\|B\| \, \bigl(e^{\mu v |t|} - 1\bigr) e^{-\mu r} \qquad (t \in \R),
+\end{equation}
+inside a Gaussian-filtered Fourier representation of the ground-state projector (where $v$ is normalized so that the light-cone exponent is $\mu(v|t| - r)$, matching~\cite[Theorem~2]{NachtergaeleSims2006} and~\cite[Theorem~1]{HastingsKoma2006} after setting $v_{\mathrm{HK}} = \mu v$).
+That synthesis proved exponential clustering for all gapped short-range lattice systems with correlation length
+\begin{equation}
+\label{eq:hkns}
+\xi_{\HKNS} = \frac{2v}{\Delta} + \frac{1}{\mu}, \qquad
+\xi_{\HKNS}^{-1} = \frac{\mu \Delta}{\Delta + 2\mu v}.
+\end{equation}
+Applying the same Gaussian filter to long-range interactions obeying the exponential-cone Lieb--Robinson bound $\|[A(t), B]\|_{\op} \le C\|A\|\|B\|(e^{v|t|} - 1)(1+r)^{-\alpha}$ yielded the Hastings--Koma power-law exponent~\cite[Theorem~2]{HastingsKoma2006}
+\begin{equation}
+\label{eq:hk-lr}
+\alpha_{\mathrm{HK}} = \frac{\Delta}{\Delta + 2v}\, \alpha.
+\end{equation}
+
+Over the past two decades, substantial progress has tightened Lieb--Robinson velocities~\cite{NachtergaeleSims2010,NachtergaeleSimsYoung2019,WangHazzard2020,ChenLucasYin2023}, long-range light cones~\cite{FossFeig2015,KuwaharaSaito2020,Tran2020}, and frustration-free correlation lengths ($\xi = O(\Delta^{-1/2})$ via Chebyshev polynomials~\cite{GossetHuang2016}).
+Nevertheless, in the general (possibly frustrated) gapped clustering theorem, the factor of $2$ in~\eqref{eq:hkns} and~\eqref{eq:hk-lr} has persisted: as $\Delta / (\mu v) \to 0$ (approaching a quantum critical point or a continuum scaling limit), equation~\eqref{eq:hkns} predicts $\xi_{\HKNS} \sim 2v/\Delta$, twice the physical Klein--Gordon correlation length $v/\Delta$.
+This loss is structural within the bilateral Gaussian-filter framework: a Gaussian filter $\exp(-\alpha t^2)$ has frequency tail $\exp(-\Delta^2/(4\alpha))$ and time tail $\exp(-\alpha T^2)$, whose product of exponents is locked by AM--GM (reflecting Hardy's uncertainty principle for Gaussians) to $\frac{1}{4}\Delta^2 T^2$, forcing $\min(\Delta^2/(4\alpha), \alpha T^2) \le \frac{1}{2}\Delta T$ (Theorem~\ref{thm:sharpness}(i)).
+Non-Gaussian real-line quasi-analytic filters (such as the Gevrey/Ingham filters discussed in~\cite{Hastings2010}) can approach $\Delta/v$ only up to sub-exponential corrections rather than achieving the exact exponential factor $e^{-\Delta T}$.
+
+In this monograph, we adapt Fredenhagen's cut-plane $\sqrt{T^2 - z^2}$ analytic device~\cite{Fredenhagen1985} from strict Einstein locality to approximate Lieb--Robinson locality on the cut complex plane
+\[
+\Omega_T := \C \setminus \bigl((-\infty, -T] \cup [T, \infty)\bigr) \qquad (T > 0),
+\]
+using the Cauchy--Carleman--Bessel kernel
+\begin{equation}
+\label{eq:ccb-kernel}
+K_{T,\Delta,s}(z) := \frac{\exp\!\bigl(\Delta\sqrt{T^2 - z^2}\bigr)}{(z - s)\sqrt{T^2 - z^2}} \qquad (s \in (-T, T)),
+\end{equation}
+where $w(z) := \sqrt{T^2 - z^2}$ denotes the principal holomorphic branch on $\Omega_T$ satisfying $\operatorname{Re} w(z) > 0$ and $w(0) = T$.
+While Fredenhagen~\cite{Fredenhagen1985} employed the cut-plane weight $\exp(\Delta\sqrt{T^2 - z^2})$ at $s = 0$ under exact vanishing of the commutator on $(-T, T)$, extending it to approximate Lieb--Robinson locality and unequal times $s \neq 0$ combines three exact mechanisms:
+(a) a displaced-pole residue and Poisson-kernel derivation on $\Omega_T$ (requiring no boundedness of $H$ and cancelling the degenerate ground-space offset $c_0$ identically by oddness at $s = 0$) governed by the Carleman real-part identity $(u^2 - \tau^2)(u^2 + t^2) = T^2 u^2$;
+(b) pure oscillation $|e^{\Delta w(t \pm i0)}| = 1$ on $|t| > T$ together with the exact tail-integral cancellation $\int_{|t| > T} \frac{\dd t}{|t - s|\sqrt{t^2 - T^2}} = \frac{\pi}{\sqrt{T^2 - s^2}}$ and finite Hilbert transform vanishing for all $s \in (-T, T)$;
+(c) under the trigonometric substitution $t = T\sin\theta$, the interior Lieb--Robinson exponent becomes $\Delta T \cos\theta + \mu v T \sin\theta$, whose exact angular maximum $T\sqrt{\Delta^2 + (\mu v)^2}$ yields a Pythagorean ($\ell_2$) coupling of $v/\Delta$ and $1/\mu$ in place of the classical $\ell_1$ sum~\eqref{eq:hkns}.
+
+\subsection{Standing Setting and Notation}
+
+Let $H$ be a self-adjoint operator (not assumed bounded) on a complex Hilbert space $\cH$ with spectral decomposition $H = \int_{\R} \lambda\,\dd E_H(\lambda)$, ground-state energy $E_0 = \inf \Spec(H) > -\infty$, ground-space spectral projection $P_0 := E_H(\{E_0\})$, and spectral gap $\Delta > 0$, meaning
+\begin{equation}
+\label{eq:gap-hyp}
+\Spec(H) \subseteq \{E_0\} \cup [E_0 + \Delta, \infty).
+\end{equation}
+For bounded operators $A, B \in \mathcal{B}(\cH)$, write $A(t) := e^{iHt} A e^{-iHt}$ ($t \in \R$).
+Given any normalized ground state $\psi \in \Ran(P_0)$ ($\|\psi\| = 1$), define the two one-sided dynamical connected correlators
+\begin{align}
+F_+(z) &:= \langle \psi | A (I - P_0) e^{-i(H - E_0)z} B | \psi \rangle \qquad (\operatorname{Im} z \le 0), \label{eq:Fp-def}\\
+F_-(z) &:= \langle \psi | B (I - P_0) e^{+i(H - E_0)z} A | \psi \rangle \qquad (\operatorname{Im} z \ge 0), \label{eq:Fm-def}
+\end{align}
+the symmetrized connected correlation function at time offset $s \in \R$,
+\begin{equation}
+\label{eq:Csym-def}
+\cC_{\sym}(A(s), B) := \frac{F_+(s) + F_-(s)}{2}
+= \frac{1}{2}\langle \psi | \bigl(A(s)(I - P_0)B + B(I - P_0)A(s)\bigr) | \psi \rangle,
+\end{equation}
+the ground-space commutator offset $c_0 := \langle \psi | (A P_0 B - B P_0 A) | \psi \rangle$, and the excitation amplitudes
+\begin{equation}
+\label{eq:M-def}
+\begin{aligned}
+M_+ &:= \|(I - P_0)A^*\psi\|\,\|(I - P_0)B\psi\|, \qquad
+M_- := \|(I - P_0)B^*\psi\|\,\|(I - P_0)A\psi\|, \\
+M_{\avg} &:= \frac{M_+ + M_-}{2} \le \|A\|\|B\|.
+\end{aligned}
+\end{equation}
+When the ground state is unique ($P_0 = |\psi\rangle\langle\psi|$), $c_0 = 0$ identically; if in addition $[A, B] = 0$, then $F_+(0) = F_-(0)$ and $\cC_{\sym}(A, B) = \langle \psi | AB | \psi \rangle - \langle \psi | A | \psi \rangle \langle \psi | B | \psi \rangle$ is the ordinary connected correlation function.
+
+\subsection{Statements of the Four Main Theorems}
+
+\begin{theorem}[Pythagorean Exponential Clustering for Degenerate Ground Spaces]
+\label{thm:pythagorean}
+Assume~\eqref{eq:gap-hyp}, let $\psi \in \Ran(P_0)$ be any normalized ground state (of arbitrary degeneracy $\dim \Ran(P_0) \ge 1$, with no assumption on $c_0$), and let $A, B \in \mathcal{B}(\cH)$ obey the Lieb--Robinson bound~\eqref{eq:lr-exp} for constants $C, \mu, v, r > 0$.
+Define the dimensionless velocity-to-gap ratio $\rho := \mu v / \Delta \in (0, \infty)$, the saddle angle $\theta_* := \arctan\rho \in (0, \pi/2)$, the Pythagorean correlation length
+\begin{equation}
+\label{eq:xi-opt}
+\xi_{\opt} := \sqrt{\left(\frac{v}{\Delta}\right)^2 + \left(\frac{1}{\mu}\right)^2}, \qquad
+\xi_{\opt}^{-1} = \frac{\mu \Delta}{\sqrt{\Delta^2 + (\mu v)^2}} = \frac{\mu}{\sqrt{1 + \rho^2}},
+\end{equation}
+and the explicit non-asymptotic prefactor function ($R := \mu r > 0$)
+\begin{equation}
+\label{eq:Psi-def}
+\Psi(\rho, R) := \min\!\left(\frac{R \sin\theta_*}{2},\;\;
+\frac{\sqrt{\pi}}{2\sin(\theta_*/2)\sqrt{R}} + \frac{\theta_* \sin\theta_*}{2\pi}\, R\, e^{-2 R \sin^2(\theta_*/4)}\right).
+\end{equation}
+Then the equal-time symmetrized connected correlation satisfies
+\begin{equation}
+\label{eq:thm1-bound}
+\bigl|\cC_{\sym}(A, B)\bigr| \le \Bigl(M_{\avg} + C \|A\|\|B\|\, \Psi(\rho, \mu r)\Bigr) \exp\!\left(-\frac{r}{\xi_{\opt}}\right).
+\end{equation}
+Moreover:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Exact asymptotic Fredenhagen constant.} For fixed $(\Delta, \mu, v)$, $\Psi(\rho, \mu r) = O((\mu r)^{-1/2}) \to 0$ as $r \to \infty$, so the asymptotic prefactor is $M_{\avg} \le \|A\|\|B\|$. In the relativistic limit $\mu \to \infty$ at fixed $(r, v, \Delta)$, $\xi_{\opt} \to v/\Delta$ and $\Psi(\rho, \mu r) \to 0$, recovering~\eqref{eq:fredenhagen} with exact constant $1$.
+\item \textbf{Strict universal dominance over $\xi_{\HKNS}$.} For every $(\Delta, \mu, v) \in (0, \infty)^3$,
+\begin{equation}
+\label{eq:hkns-gain}
+1 < \frac{\xi_{\HKNS}}{\xi_{\opt}} = \frac{2\rho + 1}{\sqrt{\rho^2 + 1}} \le \sqrt{5},
+\end{equation}
+with equality $\xi_{\HKNS}/\xi_{\opt} = \sqrt{5} \approx 2.2361$ if and only if $\rho = 2$, and $\lim_{\rho \to \infty} \xi_{\HKNS}/\xi_{\opt} = 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Quasi-Degenerate Isolated Spectral Bands]
+\label{cor:band}
+Suppose $\Spec(H) \subseteq [E_-, E_+] \cup [E_+ + \Delta, \infty)$ with band width $W := E_+ - E_- \ge 0$ and gap $\Delta > 0$, let $P_{I_0} := E_H([E_-, E_+])$, and let $\psi \in \Ran(P_{I_0})$ be a normalized eigenstate of $H$ with eigenvalue $E \in [E_-, E_+]$.
+Define $M_{\avg, I_0} := \frac{1}{2}\bigl(\|(I - P_{I_0})A^*\psi\|\|(I - P_{I_0})B\psi\| + \|(I - P_{I_0})B^*\psi\|\|(I - P_{I_0})A\psi\|\bigr) \le \|A\|\|B\|$ and $\cC_{\sym, I_0}(A, B) := \frac{1}{2}\langle \psi | (A(I - P_{I_0})B + B(I - P_{I_0})A) | \psi \rangle$.
+Under~\eqref{eq:lr-exp}, we have
+\begin{equation}
+\label{eq:band-bound}
+\bigl|\cC_{\sym, I_0}(A, B)\bigr| \le
+\Bigl(M_{\avg, I_0} + C\|A\|\|B\|\, \Psi(\rho, \mu r)\Bigr) \exp\!\left(-\frac{r}{\xi_{\opt}}\right)
++ \frac{\sqrt{\pi}}{2}\, \frac{W}{\Delta}\sqrt{\frac{r}{\xi_{\opt}}}\, \|A\|\|B\|.
+\end{equation}
+In particular, for topologically ordered phases on a finite torus of linear size $L$ with exponentially small splitting $W = O(e^{-L/\xi_0})$, the exponential term dominates and preserves the Pythagorean correlation length $\xi_{\opt}$ across separations $r \lesssim (\xi_{\opt}/\xi_0) L$ (up to logarithmic corrections), where the band-width floor remains subordinate to $e^{-r/\xi_{\opt}}$.
+\end{corollary}
+
+\begin{theorem}[Sharpness, Physical Saturation, and the Exact Gaussian--Hardy Barrier]
+\label{thm:sharpness}
+The factor of $1$ in the limit $\lim_{\Delta/(\mu v) \to 0} (\Delta \xi_{\opt}/v) = 1$ is sharp, and the Cauchy--Carleman--Bessel contour strictly overcomes the optimal barrier within the bilateral Gaussian-filter model:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Exact Gaussian--Hardy barrier.} Let
+\[
+E_{\Gauss}(\alpha, T) := \min\!\left(\frac{\Delta^2}{4\alpha},\;\; \alpha T^2,\;\; \mu r - \max_{t \in [0, T]}(\mu v t - \alpha t^2)\right)
+\]
+be the modeled decay exponent of a bilateral Gaussian filter $\exp(-\alpha t^2)$ truncated at $|t| = T$ under~\eqref{eq:lr-exp}. Then for all $\Delta, \mu, v, r > 0$ ($\rho = \mu v/\Delta$),
+\begin{equation}
+\label{eq:gauss-barrier}
+E_{\Gauss}^* := \sup_{\alpha > 0,\, T > 0} E_{\Gauss}(\alpha, T) =
+\begin{cases}
+\dfrac{\mu r}{1 + \rho^2}, & 0 < \rho \le 1,\\[10pt]
+\dfrac{\Delta r}{2v} = \dfrac{\mu r}{2\rho}, & \rho > 1.
+\end{cases}
+\end{equation}
+In particular, the optimal Gaussian correlation length $\xi_{\Gauss}^* := r/E_{\Gauss}^*$ beats $\xi_{\HKNS}$ by a peak factor equal to the golden ratio $\varphi = \frac{1 + \sqrt{5}}{2} \approx 1.6180$, attained uniquely at $\rho = \varphi - 1 = \frac{\sqrt{5}-1}{2}$.
+Moreover, the Pythagorean exponent $E_{\CCB}^* := r/\xi_{\opt} = \mu r/\sqrt{1 + \rho^2}$ strictly dominates $E_{\Gauss}^*$ for every $\rho > 0$:
+\begin{equation}
+\label{eq:gauss-ratio}
+\frac{E_{\CCB}^*}{E_{\Gauss}^*} =
+\begin{cases}
+\sqrt{1 + \rho^2} \in (1, \sqrt{2}], & 0 < \rho \le 1,\\[6pt]
+\dfrac{2\rho}{\sqrt{1 + \rho^2}} \in (\sqrt{2}, 2), & \rho > 1,
+\end{cases}
+\qquad \lim_{\rho \to \infty} \frac{E_{\CCB}^*}{E_{\Gauss}^*} = 2.
+\end{equation}
+\item \textbf{Lattice Klein--Gordon dispersion bound and saturation.} For the 1D massive lattice Klein--Gordon chain with dispersion $\omega(k) = \sqrt{\Delta^2 + 4J^2 \sin^2(k/2)}$ ($\Delta, J > 0$), every $\mu > 0$ obeys $\max_{k \in [-\pi, \pi]} |\operatorname{Im}\omega(k + i\mu)| \le 2J\sinh(\mu/2)$, yielding the Lieb--Robinson velocity upper bound $v_{\KG}(\mu) = \frac{2J}{\mu}\sinh(\mu/2)$ for bounded Weyl observables $e^{i\lambda q_x}$. Optimizing Theorem~\ref{thm:pythagorean} over $\mu > 0$ yields the two-sided asymptotic
+\begin{equation}
+\label{eq:kg-sat}
+\sup_{\mu > 0} \xi_{\opt}(\mu)^{-1}
+= \sup_{\mu > 0} \frac{\mu \Delta}{\sqrt{\Delta^2 + 4J^2\sinh^2(\mu/2)}}
+= \frac{\Delta}{J}\left(1 - \frac{\Delta}{2\sqrt{3}\,J} + O\!\left(\frac{\Delta^2}{J^2}\right)\right)
+\end{equation}
+as $\Delta/J \to 0^+$,
+matching the exact ground-state correlation rate $\kappa_{\KG} = 2\arsinh(\Delta/(2J)) = \frac{\Delta}{J}(1 - \frac{1}{24}(\Delta/J)^2 + \cdots)$ to leading order (exact ratio $1$), and achieving $(a\xi_{\opt})^{-1} \to \Delta/c$ in physical length units in the continuum limit $a \to 0$, $J = c/a$.
+\item \textbf{1D transverse-field Ising benchmark.} For $H_{\TFIM} = -\sum_j (J\sigma_j^x \sigma_{j+1}^x + h\sigma_j^z)$ ($h > J > 0$), the spectral gap is $\Delta = 2(h - J)$, the exact Bogoliubov quasiparticle group velocity is $v_g = \max_k |\varepsilon'(k)| = 2J$ (independent of $h > J$), the BdG fermion generator obeys the Lieb--Robinson velocity bound $v_{\mathrm{BdG}}(\mu) = \frac{2J}{\mu}\sinh\mu$ for all $\mu > 0$, and the exact paramagnetic order-parameter decay rate $\kappa_{\TFIM} = \log(h/J) = \log(1 + \Delta/v_g)$ satisfies $\lim_{\Delta/v_g \to 0^+} \frac{\kappa_{\TFIM}}{\Delta/v_g} = 1$.
+\item \textbf{Abstract Wightman--Bessel extremality.} In the strict light-cone class ($\mu \to \infty$, i.e., $F_+(t) = F_-(t)$ on $(-T, T)$, Hilbert-space excitation amplitudes $M_+ = M_- = 1$, spectral support in $[\Delta, \infty)$), spatially mollified $(1+1)$D Klein--Gordon Wightman correlators $F_{T,\varepsilon}(z)$ satisfy
+\begin{equation}
+\label{eq:wightman-ext}
+\inf_{F \text{ admissible}} \frac{-\log |F(0)|}{\Delta T} \le 1 + O\!\left(\frac{\log(\Delta T)}{\Delta T}\right) \xrightarrow{T \to \infty} 1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Minkowski Spacetime Light-Cone Clustering for Unequal-Time Correlations]
+\label{thm:spacetime}
+Assume~\eqref{eq:gap-hyp}, let $\psi \in \Ran(P_0)$ be a normalized ground state, and suppose $c_0 = \langle \psi | (A P_0 B - B P_0 A) | \psi \rangle = 0$ (automatic whenever $\dim\Ran(P_0) = 1$).
+Let $g(t) := -\langle \psi | [A(t), B] | \psi \rangle$ be continuously differentiable on $\R$ and obey the Lieb--Robinson bounds
+\begin{equation}
+\label{eq:lr-spacetime}
+|g(t)| \le C_0 \|A\|\|B\|\, e^{\mu v |t| - \mu r}, \qquad
+|g'(t)| \le C_1 \|A\|\|B\|\, e^{\mu v |t| - \mu r} \qquad (t \in \R),
+\end{equation}
+for constants $C_0, C_1, \mu, v, r > 0$.
+(For local observables under short-range lattice Hamiltonians, $g'(t) = -i\langle \psi | [[H, A](t), B] | \psi \rangle$ automatically satisfies~\eqref{eq:lr-spacetime} because $[H, A]$ is itself locally supported.)
+Define the effective Pythagorean light-cone velocity and optimal contour radius
+\begin{equation}
+\label{eq:veff}
+v_{\eff} := \Delta\, \xi_{\opt} = \sqrt{v^2 + \left(\frac{\Delta}{\mu}\right)^2}, \qquad
+T_* := \frac{r}{v_{\eff}} = \frac{\mu r}{\sqrt{\Delta^2 + (\mu v)^2}}.
+\end{equation}
+Then for every time offset $s \in (-T_*, T_*)$, setting $\delta := \frac{1}{2}(T_* - |s|) > 0$,
+\begin{equation}
+\label{eq:thm3-bound}
+\begin{aligned}
+\bigl|\cC_{\sym}(A(s), B)\bigr| \le
+\Biggl[M_{\avg} &+ \|A\|\|B\|\left(\frac{2\delta}{\pi}\, C_1 + \left(\frac{4\delta \Delta T_*}{\pi \sqrt{T_*^2 - s^2}} + \frac{\sqrt{T_*^2 - s^2}}{\delta}\right) C_0\right)\Biggr] \\
+&\times \exp\!\left(-\frac{\Delta}{v_{\eff}}\sqrt{r^2 - v_{\eff}^2 s^2}\right).
+\end{aligned}
+\end{equation}
+In the relativistic limit $\mu \to \infty$ with $g(t) \equiv 0$ on $(-r/c, r/c)$, equation~\eqref{eq:thm3-bound} collapses identically to the exact Minkowski--Fredenhagen bound $|\cC_{\sym}(A(s), B)| \le M_{\avg} \exp\bigl(-\frac{\Delta}{c}\sqrt{r^2 - c^2 s^2}\bigr)$ for all $|s| < r/c$.
+\end{theorem}
+
+\begin{theorem}[Pythagorean Power-Law and Stretched-Exponential Clustering for Long-Range Systems]
+\label{thm:longrange}
+Assume~\eqref{eq:gap-hyp}, let $\psi \in \Ran(P_0)$ be any normalized ground state (of arbitrary degeneracy, without assuming $c_0 = 0$), and let $A, B \in \mathcal{B}(\cH)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Exponential-cone algebraic tail (Hastings--Koma regime).} If the commutator obeys $\|[A(t), B]\|_{\op} \le C\|A\|\|B\|(e^{v|t|} - 1)(1+r)^{-\alpha}$ for $C, v, \alpha, r > 0$, then setting $\rho_1 := v/\Delta$ and $R_{\alpha} := \alpha \log(1 + r)$,
+\begin{equation}
+\label{eq:thm4a}
+\bigl|\cC_{\sym}(A, B)\bigr| \le \Bigl(M_{\avg} + C\|A\|\|B\|\,\Psi(\rho_1, R_\alpha)\Bigr)(1 + r)^{-\alpha_{\eff}},
+\qquad \alpha_{\eff} := \frac{\Delta}{\sqrt{\Delta^2 + v^2}}\,\alpha.
+\end{equation}
+The Pythagorean exponent strictly dominates the Hastings--Koma exponent~\eqref{eq:hk-lr} for all $\Delta, v > 0$:
+\[
+1 < \frac{\alpha_{\eff}}{\alpha_{\mathrm{HK}}} = \frac{\Delta + 2v}{\sqrt{\Delta^2 + v^2}} \le \sqrt{5},
+\]
+attaining $\sqrt{5}$ uniquely at $v = 2\Delta$ and converging to $2$ as $\Delta/v \to 0$.
+\item \textbf{Linear-cone algebraic tail (Kuwahara--Saito / Tran et al.\ regime).} If $\|[A(t), B]\|_{\op} \le C\|A\|\|B\|\,|t|^\gamma r^{-\alpha}$ for $|t| \le r/v_{\LR}$ with $\gamma \ge 1$, $\alpha > 0$, and $r > 1$ large enough that $T_{\log} := \frac{\alpha}{\Delta}\log r \le r/v_{\LR}$, then
+\begin{equation}
+\label{eq:thm4b}
+\bigl|\cC_{\sym}(A, B)\bigr| \le \left[M_{\avg} + \frac{C\|A\|\|B\|}{2\pi}\,\Gamma\!\left(\frac{\gamma}{2}\right)\left(\frac{\pi^2}{4}\right)^{\gamma/2} \frac{(\alpha \log r)^{\gamma/2}}{\Delta^\gamma}\right] r^{-\alpha},
+\end{equation}
+preserving the exact algebraic decay exponent $\alpha$ without degradation.
+\item \textbf{Stretched-exponential interactions.} If $\|[A(t), B]\|_{\op} \le C\|A\|\|B\|(e^{v|t|} - 1)\exp(-\mu r^\eta)$ with $\eta \in (0, 1)$, then
+\begin{equation}
+\label{eq:thm4c}
+\bigl|\cC_{\sym}(A, B)\bigr| \le \Bigl(M_{\avg} + C\|A\|\|B\|\,\Psi(v/\Delta, \mu r^\eta)\Bigr)\exp\!\left(-\frac{\mu\Delta}{\sqrt{\Delta^2 + v^2}}\, r^\eta\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:comparison} summarizes the quantitative improvements established across all four regimes.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Comparison between classical Gaussian-filter clustering bounds (Hastings--Koma 2006 / Nachtergaele--Sims 2006), the optimal Gaussian--Hardy barrier (Theorem~\ref{thm:sharpness}(i)), and the Cauchy--Carleman--Bessel (CCB) bounds of Theorems~\ref{thm:pythagorean}, \ref{thm:spacetime}, and~\ref{thm:longrange}. Here $\rho = \mu v/\Delta$ and $v_{\eff} = \sqrt{v^2 + (\Delta/\mu)^2}$.}
+\label{tab:comparison}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime & Classical HKNS (2006) & Optimal Gaussian (Thm.~\ref{thm:sharpness}(i)) & CCB Contour (This Work) \\
+\midrule
+Short-range $\xi$ & $\dfrac{2v}{\Delta} + \dfrac{1}{\mu}$ & $\dfrac{1+\rho^2}{\mu}$ ($\rho \le 1$);\; $\dfrac{2v}{\Delta}$ ($\rho > 1$) & $\sqrt{\left(\dfrac{v}{\Delta}\right)^2 + \left(\dfrac{1}{\mu}\right)^2}$ \\[10pt]
+Small-gap $\Delta/(\mu v) \to 0$ & $\xi \sim \dfrac{2v}{\Delta}$ & $\xi \sim \dfrac{2v}{\Delta}$ & $\xi \sim \dfrac{v}{\Delta}$ ($2\times$ gain) \\[8pt]
+Peak gain over HKNS & $1$ & $\varphi = \frac{1+\sqrt{5}}{2} \approx 1.618$ ($\rho = \varphi - 1$) & $\sqrt{5} \approx 2.236$ ($\rho = 2$) \\[6pt]
+Relativistic $\mu \to \infty$ & $e^{-\Delta r/(2c)}$ & $e^{-\Delta r/(2c)}$ & $M_{\avg} e^{-\Delta r/c}$ (Fredenhagen) \\[6pt]
+Unequal-time $|s| < r/v_{\eff}$ & non-Minkowski & non-Minkowski & $\exp\!\bigl(-\frac{\Delta}{v_{\eff}}\sqrt{r^2 - v_{\eff}^2 s^2}\bigr)$ \\[6pt]
+Long-range $\alpha_{\eff}/\alpha$ & $\dfrac{\Delta}{\Delta + 2v}$ & $\dfrac{\Delta^2}{\Delta^2 + v^2}$ ($v \le \Delta$);\; $\dfrac{\Delta}{2v}$ ($v > \Delta$) & $\dfrac{\Delta}{\sqrt{\Delta^2 + v^2}}$ (up to $\sqrt{5}\times$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Cauchy--Carleman--Bessel Contour Representation}
+\label{sec:contour}
+
+All four theorems flow from a single complex-analytic representation on the cut plane $\Omega_T = \C \setminus ((-\infty, -T] \cup [T, \infty))$.
+We first establish the exact algebraic and asymptotic properties of the Carleman square-root function $w(z) = \sqrt{T^2 - z^2}$.
+
+\begin{lemma}[Carleman Cut-Plane Branch and Uniform Asymptotics]
+\label{lem:carleman}
+Fix $T > 0$. For every $z = t + i\tau \in \Omega_T$, we have $T^2 - z^2 \notin (-\infty, 0]$, so the principal square root $w(z) := \sqrt{T^2 - z^2}$ with $\operatorname{Re} w(z) > 0$ is holomorphic on $\Omega_T$ and satisfies $w(0) = T$.
+Writing $w(z) = u + i\tilde{v}$ ($u > 0$, $\tilde{v} \in \R$), the following hold for all $z = t + i\tau \in \Omega_T$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Exact algebraic identity:} $(u^2 - \tau^2)(u^2 + t^2) = T^2 u^2$.
+\item \textbf{Uniform bounds:} $|\tau| \le u \le \sqrt{\tau^2 + T^2}$ and, for $R := |z| = \sqrt{t^2 + \tau^2} > 0$,
+\begin{equation}
+\label{eq:u-excess}
+0 \le u - |\tau| \le \frac{T^2}{R}.
+\end{equation}
+\item \textbf{Boundary values along $\R$:} For $|t| < T$, $w(t \pm i0) = \sqrt{T^2 - t^2} > 0$. For $|t| > T$,
+\begin{equation}
+\label{eq:cut-values}
+w(t + i0) = -i \sgn(t)\sqrt{t^2 - T^2}, \qquad
+w(t - i0) = +i \sgn(t)\sqrt{t^2 - T^2}.
+\end{equation}
+In particular, $\operatorname{Re} w(t \pm i0) = 0$ and $|e^{\Delta w(t \pm i0)}| = 1$ for every $|t| > T$ and $\Delta \in \R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $T^2 - (t + i\tau)^2 = (T^2 - t^2 + \tau^2) - 2i t\tau$, its imaginary part vanishes iff $t = 0$ or $\tau = 0$.
+If $t = 0$, the real part is $T^2 + \tau^2 > 0$.
+If $\tau = 0$, the real part is $T^2 - t^2$, which is $\le 0$ iff $|t| \ge T$.
+Hence $T^2 - z^2 \notin (-\infty, 0]$ on $\Omega_T$, so the principal branch $w(z) = u + i\tilde{v}$ with $u > 0$ is holomorphic on $\Omega_T$.
+
+Equating real and imaginary parts of $(u + i\tilde{v})^2 = T^2 - (t + i\tau)^2$ gives $u^2 - \tilde{v}^2 = T^2 - t^2 + \tau^2$ and $u\tilde{v} = -t\tau$.
+Substituting $\tilde{v} = -t\tau/u$ (valid since $u > 0$) and multiplying by $u^2$ yields
+\[
+u^4 - (T^2 - t^2 + \tau^2) u^2 - t^2 \tau^2 = 0 \iff (u^2 - \tau^2)(u^2 + t^2) = T^2 u^2,
+\]
+proving (i) (whose integer polynomial shadow is verified in Lean~4 as \texttt{carleman\_\allowbreak realpart\_\allowbreak identity}).
+Since $u > 0$, both $u^2 + t^2 > 0$ and $T^2 u^2 > 0$, whence $u^2 - \tau^2 > 0$, i.e.\ $u > |\tau|$, and $u^2 - \tau^2 = \frac{T^2 u^2}{u^2 + t^2} \le T^2$, i.e.\ $u \le \sqrt{\tau^2 + T^2}$.
+Moreover, $u^2 \ge \tau^2$ implies $u^2 + t^2 \ge \tau^2 + t^2 = R^2$, so
+\[
+0 \le u - |\tau| = \frac{u^2 - \tau^2}{u + |\tau|}
+= \frac{T^2 u^2}{(u^2 + t^2)(u + |\tau|)}
+\le \frac{T^2 u}{u^2 + t^2}
+\le \frac{T^2}{\sqrt{u^2 + t^2}} \le \frac{T^2}{R},
+\]
+establishing~\eqref{eq:u-excess}.
+Finally, for $t > T$ and $\varepsilon \downarrow 0$, $T^2 - (t + i\varepsilon)^2 = -(t^2 - T^2) - 2it\varepsilon + \varepsilon^2$ approaches the negative real axis from the lower half-plane ($\arg \to -\pi^+$), so its principal square root has $\arg \to -\pi/2^+$, giving $w(t + i0) = -i\sqrt{t^2 - T^2}$; the remaining three signs follow by conjugate symmetry $w(\bar{z}) = \overline{w(z)}$ and evenness $w(-z) = w(z)$.
+\end{proof}
+
+\begin{lemma}[Exact Tail Integral and Finite Hilbert Transform Cancellation]
+\label{lem:tail-hilbert}
+For every $T > 0$ and every $s \in (-T, T)$,
+\begin{align}
+\int_{|t| > T} \frac{\dd t}{|t - s|\sqrt{t^2 - T^2}} &= \frac{\pi}{\sqrt{T^2 - s^2}}, \label{eq:tail-exact}\\
+\PV \int_{-T}^{T} \frac{\dd t}{(t - s)\sqrt{T^2 - t^2}} &= 0. \label{eq:hilbert-zero}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Set $y := s/T \in (-1, 1)$ and rescale $t = T u$.
+For $u > 1$, let $q(u) := \frac{uy - 1}{\sqrt{1 - y^2}\sqrt{u^2 - 1}}$ and $\Phi(u) := \frac{1}{\sqrt{1 - y^2}}\arctan q(u)$.
+Differentiating directly yields
+\[
+q'(u) = \frac{y(u^2 - 1) - u(uy - 1)}{\sqrt{1 - y^2}(u^2 - 1)^{3/2}}
+= \frac{u - y}{\sqrt{1 - y^2}(u^2 - 1)^{3/2}},
+\qquad
+1 + q(u)^2 = \frac{(u - y)^2}{(1 - y^2)(u^2 - 1)},
+\]
+so $\Phi'(u) = \frac{q'(u)}{\sqrt{1 - y^2}(1 + q(u)^2)} = \frac{1}{(u - y)\sqrt{u^2 - 1}}$ (verified symbolically in Layer~1).
+Since $y < 1$, we have $q(u) \to -\infty$ as $u \downarrow 1$ and $q(u) \to y/\sqrt{1 - y^2}$ as $u \to \infty$, so $\Phi(1^+) = -\frac{\pi}{2\sqrt{1 - y^2}}$ and $\Phi(\infty) = \frac{\arcsin y}{\sqrt{1 - y^2}}$.
+Thus
+\[
+\int_T^\infty \frac{\dd t}{(t - s)\sqrt{t^2 - T^2}}
+= \frac{1}{T}\bigl(\Phi(\infty) - \Phi(1^+)\bigr)
+= \frac{\frac{\pi}{2} + \arcsin(s/T)}{\sqrt{T^2 - s^2}}.
+\]
+Replacing $s$ by $-s$ yields
+\[
+\int_{-\infty}^{-T} \frac{\dd t}{|t - s|\sqrt{t^2 - T^2}} = \frac{\frac{\pi}{2} - \arcsin(s/T)}{\sqrt{T^2 - s^2}}.
+\]
+Adding the two pieces cancels $\pm \arcsin(s/T)$ identically and proves~\eqref{eq:tail-exact}.
+
+For~\eqref{eq:hilbert-zero}, substitute $t = T\sin\theta$ ($\theta \in (-\pi/2, \pi/2)$) and $s = T\sin\alpha$ ($\alpha \in (-\pi/2, \pi/2)$), then set $x = \tan(\theta/2) \in (-1, 1)$ and $a = \tan(\alpha/2) \in (-1, 1)$.
+Since $\dd\theta = \frac{2\,\dd x}{1 + x^2}$ and $\sin\theta - \sin\alpha = \frac{2(x - a)(1 - ax)}{(1 + x^2)(1 + a^2)}$, partial fractions give
+\[
+\frac{\dd\theta}{\sin\theta - \sin\alpha}
+= \frac{1 + a^2}{1 - a^2}\left(\frac{1}{x - a} + \frac{a}{1 - ax}\right)\dd x.
+\]
+Letting $\varepsilon \downarrow 0$ on $[-1, a - \varepsilon] \cup [a + \varepsilon, 1]$ yields
+\[
+\frac{1 + a^2}{1 - a^2}\left[\log\frac{1 - a}{1 + a} + \log\frac{1 + a}{1 - a} + O(\varepsilon)\right] \xrightarrow{\varepsilon \downarrow 0} 0.
+\]
+Since the change of variables $t(x) = T \frac{2x}{1 + x^2}$ is smooth with $t'(a) > 0$, mapping symmetric intervals $[s - \delta, s + \delta]$ to $[a - \varepsilon_-, a + \varepsilon_+]$ has $\varepsilon_+/\varepsilon_- = 1 + O(\delta)$, contributing $\log(\varepsilon_+/\varepsilon_-) = O(\delta) \to 0$.
+This proves~\eqref{eq:hilbert-zero}.
+\end{proof}
+
+\begin{proposition}[Master Cauchy--Carleman--Bessel Contour Identity]
+\label{prop:master}
+Let $H$ be any self-adjoint operator on $\cH$ (not assumed bounded) satisfying~\eqref{eq:gap-hyp}, let $\psi \in \Ran(P_0)$ with $\|\psi\| = 1$, and let $A, B \in \mathcal{B}(\cH)$.
+Fix $T > 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Equal-time bound ($s = 0$, arbitrary ground-space degeneracy).} Suppose the commutator satisfies $\int_{-T}^{T} \frac{|\langle \psi | [A(t), B] | \psi \rangle|}{|t|\sqrt{T^2 - t^2}}\,\dd t < \infty$. Then without assuming $c_0 = 0$ or boundedness of $H$,
+\begin{equation}
+\label{eq:master-s0}
+\bigl|\cC_{\sym}(A, B)\bigr| \le M_{\avg}\, e^{-\Delta T}
++ \frac{T}{2\pi} \int_{-T}^{T} \frac{\bigl|\langle \psi | [A(t), B] | \psi \rangle\bigr|}{|t|\sqrt{T^2 - t^2}}\, e^{-\Delta(T - \sqrt{T^2 - t^2})}\,\dd t.
+\end{equation}
+\item \textbf{Unequal-time bound ($s \in (-T, T)$).} Suppose $c_0 = 0$ and $g(t) := -\langle \psi | [A(t), B] | \psi \rangle$ is continuously differentiable on $(-T, T)$ with $g \in L^\infty([-T, T])$. Setting $h(t) := g(t)\, e^{\Delta \sqrt{T^2 - t^2}}$, we have
+\begin{equation}
+\label{eq:master-s}
+\bigl|\cC_{\sym}(A(s), B)\bigr| \le M_{\avg}\, e^{-\Delta \sqrt{T^2 - s^2}}
++ \frac{\sqrt{T^2 - s^2}}{2\pi}\, e^{-\Delta \sqrt{T^2 - s^2}}
+\left|\int_{-T}^{T} \frac{h(t) - h(s)}{(t - s)\sqrt{T^2 - t^2}}\,\dd t\right|.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By the spectral theorem and~\eqref{eq:gap-hyp}, the functions $F_+(z)$ and $F_-(z)$ in~\eqref{eq:Fp-def}--\eqref{eq:Fm-def} admit the spectral representations
+\[
+F_+(z) = \int_{[\Delta, \infty)} e^{-i\omega z}\,\dd\mu_+(\omega) \quad (\operatorname{Im} z \le 0), \qquad
+F_-(z) = \int_{[\Delta, \infty)} e^{+i\omega z}\,\dd\mu_-(\omega) \quad (\operatorname{Im} z \ge 0),
+\]
+where $\mu_+, \mu_-$ are complex Borel measures on $[\Delta, \infty)$ of total variation at most $M_+, M_-$ respectively (by Cauchy--Schwarz on spectral projections).
+Hence $F_-$ is continuous on $\overline{\C_+}$, holomorphic on $\C_+$, and obeys $|F_-(t + i\tau)| \le M_- e^{-\Delta\tau}$ for all $t \in \R$, $\tau \ge 0$; similarly $F_+$ is continuous on $\overline{\C_-}$, holomorphic on $\C_-$, and obeys $|F_+(t - i\tau)| \le M_+ e^{-\Delta\tau}$.
+
+Fix $s \in (-T, T)$ and a displaced-pole parameter $\eta > 0$.
+Consider the meromorphic functions
+\[
+g_{+, \eta}(z) := \frac{F_-(z)\, e^{\Delta w(z)}}{(z - s - i\eta)\, w(z)} \quad (z \in \C_+), \qquad
+g_{-, \eta}(z) := \frac{F_+(z)\, e^{\Delta w(z)}}{(z - s + i\eta)\, w(z)} \quad (z \in \C_-).
+\]
+In $\C_+$, $g_{+,\eta}$ has a single simple pole at $z = s + i\eta$ with residue $F_-(s + i\eta)e^{\Delta w(s+i\eta)}/w(s+i\eta)$.
+On the large semicircular arc $|z| = R > \max(2T, |s| + \eta)$ in $\C_+$, Lemma~\ref{lem:carleman}(ii) gives $|F_-(z) e^{\Delta w(z)}| \le M_- e^{\Delta(u - \tau)} \le M_- e^{\Delta T^2/R}$, while $|w(z)| = |T^2 - z^2|^{1/2} \ge \sqrt{R^2 - T^2}$, so $|g_{+,\eta}(z)| = O(R^{-2})$ uniformly in $\arg z \in [0, \pi]$.
+Around the branch points $\pm T$, $|g_{+,\eta}(z)| = O(|z \mp T|^{-1/2})$ is uniformly integrable.
+Applying the residue theorem on the counterclockwise boundary of $\{\operatorname{Im} z \ge \delta_0\} \cap \{|z| < R\}$ (where $0 < \delta_0 < \eta$ and $g_{+,\eta}$ is holomorphic up to the boundary), letting $R \to \infty$, and then passing $\delta_0 \downarrow 0$ via Lebesgue dominated convergence (using $|w(t + i\delta_0)| \ge \sqrt{t^2 - T^2}$ for $|t| > T$ and the uniform $|t \mp T|^{-1/2}$ envelope near $\pm T$) yields
+\begin{equation}
+\label{eq:res-plus}
+2\pi i\, \frac{F_-(s + i\eta)\, e^{\Delta w(s + i\eta)}}{w(s + i\eta)}
+= \int_{-\infty}^{\infty} \frac{F_-(t)\, e^{\Delta w(t + i0)}}{(t - s - i\eta)\, w(t + i0)}\,\dd t.
+\end{equation}
+Analogously, integrating $g_{-,\eta}$ clockwise along the boundary of $\C_- \cap \{|z| < R\}$ (so the real axis runs from $-\infty$ to $+\infty$ and the pole $s - i\eta$ carries negative orientation) yields
+\begin{equation}
+\label{eq:res-minus}
+-2\pi i\, \frac{F_+(s - i\eta)\, e^{\Delta w(s - i\eta)}}{w(s - i\eta)}
+= \int_{-\infty}^{\infty} \frac{F_+(t)\, e^{\Delta w(t - i0)}}{(t - s + i\eta)\, w(t - i0)}\,\dd t.
+\end{equation}
+Subtracting~\eqref{eq:res-minus} from~\eqref{eq:res-plus}, we split the real line into $(-T, T)$ and $\{|t| > T\}$.
+On $(-T, T)$, $w(t + i0) = w(t - i0) = \sqrt{T^2 - t^2}$ and
+\[
+\frac{F_-(t)}{t - s - i\eta} - \frac{F_+(t)}{t - s + i\eta}
+= \frac{(t - s)\bigl(F_-(t) - F_+(t)\bigr)}{(t - s)^2 + \eta^2}
++ i\,\frac{\eta\bigl(F_-(t) + F_+(t)\bigr)}{(t - s)^2 + \eta^2}.
+\]
+Because $t \mapsto \bigl(F_-(t) + F_+(t)\bigr)e^{\Delta\sqrt{T^2 - t^2}}/\sqrt{T^2 - t^2}$ is continuous at $t = s$ (by strong continuity of $e^{\mp i(H - E_0)t}$) and integrable on $(-T, T)$, the Poisson kernel $\frac{\eta}{(t - s)^2 + \eta^2}$ converges as $\eta \downarrow 0$ to $\pi\delta(t - s)$, giving
+\[
+\lim_{\eta \downarrow 0} i\int_{-T}^{T} \frac{\eta\bigl(F_-(t) + F_+(t)\bigr)}{(t - s)^2 + \eta^2}\frac{e^{\Delta\sqrt{T^2 - t^2}}}{\sqrt{T^2 - t^2}}\,\dd t
+= i\pi\, \frac{\bigl(F_-(s) + F_+(s)\bigr)\, e^{\Delta\sqrt{T^2 - s^2}}}{\sqrt{T^2 - s^2}}.
+\]
+On the left-hand side of~\eqref{eq:res-plus} minus~\eqref{eq:res-minus}, continuity of $F_\pm$ on $\overline{\C_\mp}$ and of $w$ at $s$ gives the limit $2\pi i (F_-(s) + F_+(s)) e^{\Delta\sqrt{T^2 - s^2}}/\sqrt{T^2 - s^2}$.
+Moving the Poisson limit to the left-hand side leaves $2\pi i - \pi i = \pi i$:
+\begin{equation}
+\label{eq:eta-limit}
+i\pi\,\frac{\bigl(F_+(s) + F_-(s)\bigr)\, e^{\Delta\sqrt{T^2 - s^2}}}{\sqrt{T^2 - s^2}}
+= \lim_{\eta \downarrow 0} I_{\mathrm{in}}(\eta) + \lim_{\eta \downarrow 0} I_{\mathrm{tail}}(\eta),
+\end{equation}
+where
+\begin{align*}
+I_{\mathrm{in}}(\eta) &:= \int_{-T}^{T} \frac{(t - s)\bigl(F_-(t) - F_+(t)\bigr)}{(t - s)^2 + \eta^2}\frac{e^{\Delta\sqrt{T^2 - t^2}}}{\sqrt{T^2 - t^2}}\,\dd t,\\
+I_{\mathrm{tail}}(\eta) &:= \int_{|t| > T} \left[\frac{F_-(t)\, e^{\Delta w(t + i0)}}{(t - s - i\eta)\, w(t + i0)} - \frac{F_+(t)\, e^{\Delta w(t - i0)}}{(t - s + i\eta)\, w(t - i0)}\right]\dd t.
+\end{align*}
+For the tails $|t| > T$, Lemma~\ref{lem:carleman}(iii) gives $|e^{\Delta w(t \pm i0)}| = 1$ and $|w(t \pm i0)| = \sqrt{t^2 - T^2}$, while $|t - s \mp i\eta| \ge |t - s|$.
+By dominated convergence and Lemma~\ref{lem:tail-hilbert}~\eqref{eq:tail-exact},
+\begin{equation}
+\label{eq:tail-bound-master}
+\limsup_{\eta \downarrow 0} |I_{\mathrm{tail}}(\eta)|
+\le (M_+ + M_-) \int_{|t| > T} \frac{\dd t}{|t - s|\sqrt{t^2 - T^2}}
+= \frac{\pi(M_+ + M_-)}{\sqrt{T^2 - s^2}}.
+\end{equation}
+
+We now evaluate $\lim_{\eta \downarrow 0} I_{\mathrm{in}}(\eta)$ in cases (i) and (ii).
+Since $e^{\pm i(H - E_0)t}\psi = \psi$ and $e^{\pm i(H - E_0)t} P_0 = P_0$, we have for all $t \in \R$:
+\begin{equation}
+\label{eq:jump-exact}
+\begin{aligned}
+F_-(t) - F_+(t)
+&= \langle \psi | B e^{i(H-E_0)t} A | \psi \rangle - \langle \psi | B P_0 A | \psi \rangle
+- \langle \psi | A e^{-i(H-E_0)t} B | \psi \rangle + \langle \psi | A P_0 B | \psi \rangle \\
+&= -\langle \psi | [A(t), B] | \psi \rangle + c_0.
+\end{aligned}
+\end{equation}
+
+\emph{Case (i): $s = 0$.}
+For every $\eta > 0$, the integrand $\frac{t\, c_0}{t^2 + \eta^2}\frac{e^{\Delta\sqrt{T^2 - t^2}}}{\sqrt{T^2 - t^2}}$ is strictly odd on $(-T, T)$ and integrable, so its integral over $(-T, T)$ vanishes identically for every $\eta > 0$ regardless of $c_0$.
+For the commutator term, $\left|\frac{t\,\langle \psi | [A(t), B] | \psi \rangle}{t^2 + \eta^2}\right| \le \frac{|\langle \psi | [A(t), B] | \psi \rangle|}{|t|}$, which belongs to $L^1([-T, T], \frac{e^{\Delta\sqrt{T^2 - t^2}}}{\sqrt{T^2 - t^2}}\dd t)$ by hypothesis.
+By Lebesgue dominated convergence,
+\[
+\lim_{\eta \downarrow 0} I_{\mathrm{in}}(\eta) = -\int_{-T}^{T} \frac{\langle \psi | [A(t), B] | \psi \rangle\, e^{\Delta\sqrt{T^2 - t^2}}}{t\sqrt{T^2 - t^2}}\,\dd t.
+\]
+Combining this with~\eqref{eq:eta-limit} and~\eqref{eq:tail-bound-master} at $s = 0$ and dividing by $\frac{2\pi e^{\Delta T}}{T}$ yields~\eqref{eq:master-s0}.
+
+\emph{Case (ii): $s \in (-T, T)$ with $c_0 = 0$.}
+Here $F_-(t) - F_+(t) = g(t)$ and $h(t) = g(t) e^{\Delta\sqrt{T^2 - t^2}} \in C^1((-T, T)) \cap L^\infty([-T, T])$.
+Write $h(t) = (h(t) - h(s)) + h(s)$.
+Because $\left|\frac{(t-s)(h(t)-h(s))}{(t-s)^2 + \eta^2}\right| \le \frac{|h(t) - h(s)|}{|t - s|}$ is bounded near $t = s$ and belongs to $L^1([-T, T], (T^2 - t^2)^{-1/2}\dd t)$, dominated convergence gives
+\[
+\lim_{\eta \downarrow 0} \int_{-T}^{T} \frac{(t - s)\bigl(h(t) - h(s)\bigr)}{(t - s)^2 + \eta^2}\frac{\dd t}{\sqrt{T^2 - t^2}}
+= \int_{-T}^{T} \frac{h(t) - h(s)}{(t - s)\sqrt{T^2 - t^2}}\,\dd t.
+\]
+For the constant piece $h(s)$, choose $\delta \in (0, T - |s|)$ and split $[-T, T]$ into $[s - \delta, s + \delta]$ and its complement.
+Writing $k(t) := (T^2 - t^2)^{-1/2}$, on $[s - \delta, s + \delta]$ the odd term $\frac{(t-s)k(s)}{(t-s)^2+\eta^2}$ integrates to $0$ for every $\eta > 0$, while $\frac{(t-s)(k(t)-k(s))}{(t-s)^2+\eta^2}$ is dominated by $\sup_{[s-\delta, s+\delta]} |k'|$.
+Passing $\eta \downarrow 0$ gives
+\[
+\lim_{\eta \downarrow 0} \int_{-T}^{T} \frac{t - s}{((t - s)^2 + \eta^2)\sqrt{T^2 - t^2}}\,\dd t
+= \PV \int_{-T}^{T} \frac{\dd t}{(t - s)\sqrt{T^2 - t^2}} = 0
+\]
+by Lemma~\ref{lem:tail-hilbert}~\eqref{eq:hilbert-zero}.
+Combining with~\eqref{eq:eta-limit} and~\eqref{eq:tail-bound-master} and dividing by $\frac{2\pi e^{\Delta\sqrt{T^2 - s^2}}}{\sqrt{T^2 - s^2}}$ yields~\eqref{eq:master-s}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:pythagorean} and Corollary~\ref{cor:band}}
+\label{sec:thm1}
+
+We first record an elementary cosine-parabola inequality used in both Theorem~\ref{thm:pythagorean} and Theorem~\ref{thm:longrange}.
+
+\begin{lemma}[Cosine-Parabola Upper Bound]
+\label{lem:cos-parabola}
+For every $\phi \in [-\pi/2, \pi/2]$,
+\begin{equation}
+\label{eq:cos-parabola}
+\cos\phi \le 1 - \frac{4}{\pi^2}\,\phi^2, \qquad \text{equivalently} \qquad
+1 - \cos\phi \ge \frac{4}{\pi^2}\,\phi^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By evenness it suffices to prove $f(\phi) := 1 - \frac{4}{\pi^2}\phi^2 - \cos\phi \ge 0$ on $[0, \pi/2]$.
+We have $f(0) = 0$, $f(\pi/2) = 0$, $f'(\phi) = \sin\phi - \frac{8}{\pi^2}\phi$, and $f''(\phi) = \cos\phi - \frac{8}{\pi^2}$.
+Since $\frac{8}{\pi^2} \in (0, 1)$, $f''$ is strictly decreasing on $[0, \pi/2]$ with a unique zero $\phi_0 = \arccos(8/\pi^2) \in (0, \pi/2)$, being positive on $[0, \phi_0)$ and negative on $(\phi_0, \pi/2]$.
+Thus $f'$ increases from $f'(0) = 0$ to a positive maximum at $\phi_0$ and then decreases to $f'(\pi/2) = 1 - \frac{4}{\pi} < 0$.
+Hence $f'$ has a unique zero $\phi_1 \in (\phi_0, \pi/2)$, so $f$ increases on $[0, \phi_1]$ and decreases on $[\phi_1, \pi/2]$, proving $f(\phi) \ge \min(f(0), f(\pi/2)) = 0$ on $[0, \pi/2]$.
+(Additionally certified on $400$ boxes by 75-digit interval arithmetic in Layer~2.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pythagorean}]
+By~\eqref{eq:lr-exp}, for all $t \neq 0$,
+\begin{equation}
+\label{eq:exp-minus-one}
+\frac{\bigl|\langle \psi | [A(t), B] | \psi \rangle\bigr|}{|t|}
+\le C\|A\|\|B\|\, \frac{e^{\mu v |t|} - 1}{|t|}\, e^{-\mu r}
+\le C\|A\|\|B\|\, \min\!\left(\mu v,\; \frac{1}{|t|}\right) e^{\mu v |t| - \mu r},
+\end{equation}
+using the elementary inequalities $e^x - 1 \le x e^x$ and $e^x - 1 \le e^x$ for all $x \ge 0$.
+In particular the integrability hypothesis of Proposition~\ref{prop:master}(i) holds for every $T > 0$.
+Substituting $t = T\sin\theta$ ($\theta \in [0, \pi/2]$, $\dd t / \sqrt{T^2 - t^2} = \dd\theta$) into~\eqref{eq:master-s0} and using symmetry in $t \mapsto -t$ gives
+\begin{equation}
+\label{eq:thm1-trig}
+\bigl|\cC_{\sym}(A, B)\bigr| \le M_{\avg}\, e^{-\Delta T}
++ \frac{C\|A\|\|B\|}{\pi}\, e^{-\Delta T - \mu r}
+\int_0^{\pi/2} \min\!\left(\mu v T,\; \frac{1}{\sin\theta}\right) e^{\Delta T \cos\theta + \mu v T \sin\theta}\,\dd\theta.
+\end{equation}
+Set $R_{\mathrm{eff}}(T) := T\sqrt{\Delta^2 + (\mu v)^2}$ and $\theta_* := \arctan(\mu v / \Delta) \in (0, \pi/2)$, so that $\cos\theta_* = \frac{\Delta}{\sqrt{\Delta^2 + (\mu v)^2}}$, $\sin\theta_* = \frac{\mu v}{\sqrt{\Delta^2 + (\mu v)^2}}$, and
+\[
+\Delta T \cos\theta + \mu v T \sin\theta = R_{\mathrm{eff}}(T) \cos(\theta - \theta_*).
+\]
+Choosing the optimal contour radius
+\begin{equation}
+\label{eq:Tstar-choice}
+T_* := \frac{\mu r}{\sqrt{\Delta^2 + (\mu v)^2}}
+\end{equation}
+yields $R_{\mathrm{eff}}(T_*) = \mu r =: R$, $\mu v T_* = R\sin\theta_*$, and
+\[
+\Delta T_* = \frac{\mu \Delta}{\sqrt{\Delta^2 + (\mu v)^2}}\, r = \frac{r}{\xi_{\opt}}.
+\]
+At $T = T_*$, the prefactor exponential in~\eqref{eq:thm1-trig} becomes $e^{-\Delta T_* - R + R} = e^{-r/\xi_{\opt}}$, so~\eqref{eq:thm1-trig} reduces to
+\begin{equation}
+\label{eq:thm1-reduced}
+\bigl|\cC_{\sym}(A, B)\bigr| \le
+\left[M_{\avg} + \frac{C\|A\|\|B\|}{\pi} \int_0^{\pi/2} \min\!\left(R\sin\theta_*,\; \frac{1}{\sin\theta}\right) e^{-R(1 - \cos(\theta - \theta_*))}\,\dd\theta\right] e^{-r/\xi_{\opt}}.
+\end{equation}
+We bound the integral in two ways and take the minimum.
+First, bounding the integrand by $R\sin\theta_*$ on $[0, \pi/2]$ immediately yields $\frac{1}{\pi}\cdot\frac{\pi}{2} R\sin\theta_* = \frac{R\sin\theta_*}{2}$.
+Second, split $[0, \pi/2] = [0, \theta_*/2] \cup [\theta_*/2, \pi/2]$:
+\begin{itemize}[leftmargin=2em]
+\item On $[0, \theta_*/2]$, we have $\theta_* - \theta \ge \theta_*/2$, so $1 - \cos(\theta - \theta_*) \ge 1 - \cos(\theta_*/2) = 2\sin^2(\theta_*/4)$. Using $\min(R\sin\theta_*, 1/\sin\theta) \le R\sin\theta_*$ gives
+\[
+\frac{1}{\pi}\int_0^{\theta_*/2} R\sin\theta_*\, e^{-R(1 - \cos(\theta - \theta_*))}\,\dd\theta
+\le \frac{\theta_* \sin\theta_*}{2\pi}\, R\, e^{-2 R \sin^2(\theta_*/4)}.
+\]
+\item On $[\theta_*/2, \pi/2]$, we have $\sin\theta \ge \sin(\theta_*/2) > 0$ and $|\theta - \theta_*| \le \pi/2$. Applying Lemma~\ref{lem:cos-parabola} ($\cos(\theta - \theta_*) \le 1 - \frac{4}{\pi^2}(\theta - \theta_*)^2$) gives
+\[
+\frac{1}{\pi}\int_{\theta_*/2}^{\pi/2} \frac{1}{\sin\theta}\, e^{-R(1 - \cos(\theta - \theta_*))}\,\dd\theta
+\le \frac{1}{\pi\sin(\theta_*/2)} \int_{-\infty}^{\infty} e^{-\frac{4R}{\pi^2}\phi^2}\,\dd\phi
+= \frac{\sqrt{\pi}}{2\sin(\theta_*/2)\sqrt{R}}.
+\]
+\end{itemize}
+Adding the two pieces and taking the minimum with $\frac{R\sin\theta_*}{2}$ establishes~\eqref{eq:Psi-def} and~\eqref{eq:thm1-bound}.
+
+For (i), at fixed $(\Delta, \mu, v)$ the second term in $\Psi(\rho, R)$ decays as $O(R^{-1/2}) + O(R e^{-c R}) = O(R^{-1/2}) \to 0$ as $R = \mu r \to \infty$; as $\mu \to \infty$ at fixed $(r, v, \Delta)$, we have $\theta_* \to \pi/2$, $\sin(\theta_*/2) \to 1/\sqrt{2}$, $\sin^2(\theta_*/4) \to \sin^2(\pi/8) > 0$, and $R = \mu r \to \infty$, so $\Psi(\rho, \mu r) \to 0$ and $\xi_{\opt} \to v/\Delta$.
+For (ii), $\xi_{\HKNS}/\xi_{\opt} = (2\rho + 1)/\sqrt{\rho^2 + 1}$.
+The exact algebraic identity
+\[
+5(\rho^2 + 1) - (2\rho + 1)^2 = (\rho - 2)^2 \ge 0
+\]
+(whose integer polynomial shadows are verified in Lean~4 as \texttt{hkns\_over\_pythag\_le\_sqrt5} and \texttt{hkns\_over\_pythag\_attains\_sqrt5}) proves $\xi_{\HKNS}/\xi_{\opt} \le \sqrt{5}$ with equality iff $\rho = 2$, while $(2\rho + 1)^2 - (\rho^2 + 1) = 3\rho^2 + 4\rho > 0$ proves strict dominance $> 1$ for all $\rho > 0$, and $\lim_{\rho \to \infty} (2\rho + 1)/\sqrt{\rho^2 + 1} = 2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:band}]
+Let $H\psi = E\psi$ with $E \in [E_-, E_+]$, and define $F_+(z) := \langle \psi | A(I - P_{I_0})e^{-i(H - E)z} B | \psi \rangle$ ($\operatorname{Im} z \le 0$) and $F_-(z) := \langle \psi | B(I - P_{I_0})e^{+i(H - E)z} A | \psi \rangle$ ($\operatorname{Im} z \ge 0$).
+Since $(H - E)(I - P_{I_0}) \ge (E_+ + \Delta - E)(I - P_{I_0}) \ge \Delta(I - P_{I_0})$, the spectral supports of $F_\pm$ remain in $[\Delta, \infty)$ with excitation amplitudes bounded by $M_{\avg, I_0}$, so the displaced-pole contour identity~\eqref{eq:eta-limit}--\eqref{eq:tail-bound-master} of Proposition~\ref{prop:master} holds verbatim with $(E_0, P_0, M_{\avg})$ replaced by $(E, P_{I_0}, M_{\avg, I_0})$.
+Along $t \in \R$,
+\[
+F_-(t) - F_+(t) = -\langle \psi | [A(t), B] | \psi \rangle + c_{0, I_0} + R_W(t),
+\]
+where $c_{0, I_0} := \langle \psi | (A P_{I_0} B - B P_{I_0} A) | \psi \rangle$ is independent of $t$ (hence integrates to $0$ against the odd kernel at $s = 0$) and
+\[
+R_W(t) := \langle \psi | A\bigl(e^{-i(H - E)t} - I\bigr) P_{I_0} B | \psi \rangle - \langle \psi | B\bigl(e^{+i(H - E)t} - I\bigr) P_{I_0} A | \psi \rangle.
+\]
+For every $\lambda \in \Spec(H P_{I_0}) \subseteq [E_-, E_+]$, $|\lambda - E| \le E_+ - E_- = W$, so $|e^{\mp i(\lambda - E)t} - 1| \le W|t|$ and hence $|R_W(t)|/|t| \le 2W\|A\|\|B\|$ for all $t \neq 0$.
+Applying this $(E, P_{I_0})$ contour identity at $T = T_*$ and substituting $t = T_*\sin\theta$ yields the extra term
+\[
+\frac{2W\|A\|\|B\|}{\pi}\, T_* \int_0^{\pi/2} e^{-\Delta T_*(1 - \cos\theta)}\,\dd\theta
+\le \frac{2W\|A\|\|B\|}{\pi}\, T_* \int_0^{\infty} e^{-\frac{4\Delta T_*}{\pi^2}\theta^2}\,\dd\theta
+= \frac{\sqrt{\pi}}{2}\, W\sqrt{\frac{T_*}{\Delta}}\,\|A\|\|B\|,
+\]
+using Lemma~\ref{lem:cos-parabola} ($1 - \cos\theta \ge \frac{4}{\pi^2}\theta^2$ on $[0, \pi/2]$).
+Since $\Delta T_* = r/\xi_{\opt}$, we have $W\sqrt{T_*/\Delta} = \frac{W}{\Delta}\sqrt{r/\xi_{\opt}}$, proving~\eqref{eq:band-bound}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:sharpness}: Sharpness and the Gaussian--Hardy Barrier}
+\label{sec:sharpness}
+
+\subsection{Exact Gaussian--Hardy Barrier (Part (i))}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpness}(i)]
+For any $\alpha > 0$ and $T > 0$, write
+\[
+E_{\Gauss}(\alpha, T) = \min\!\bigl(E_1(\alpha),\; E_2(\alpha, T),\; E_3(\alpha, T)\bigr),
+\]
+where $E_1(\alpha) := \frac{\Delta^2}{4\alpha}$, $E_2(\alpha, T) := \alpha T^2$, and $E_3(\alpha, T) := \mu r - \max_{t \in [0, T]}(\mu v t - \alpha t^2)$.
+First, $E_1(\alpha) E_2(\alpha, T) = \frac{1}{4}\Delta^2 T^2$ enforces the Hardy product obstruction
+\begin{equation}
+\label{eq:hardy-min}
+\min(E_1(\alpha), E_2(\alpha, T)) \le \frac{\Delta T}{2} \qquad \forall\, \alpha, T > 0
+\end{equation}
+(whose integer shadow is verified in Lean~4 as \texttt{gaussian\_hardy\_product\_obstruction}).
+We analyze the two regimes of $\rho = \mu v/\Delta$:
+
+\emph{Case 1: $\rho > 1$.}
+Suppose for contradiction that $E_{\Gauss}(\alpha, T) > \frac{\Delta r}{2v}$ for some $(\alpha, T)$.
+By~\eqref{eq:hardy-min}, $\frac{\Delta T}{2} \ge E_{\Gauss}(\alpha, T) > \frac{\Delta r}{2v}$, so $T > r/v$.
+Evaluating $\mu v t - \alpha t^2$ at $t = r/v \in (0, T)$ yields $\max_{t \in [0, T]}(\mu v t - \alpha t^2) \ge \mu r - \alpha (r/v)^2$, whence $E_3(\alpha, T) \le \alpha (r/v)^2$.
+Multiplying by $E_1(\alpha) = \frac{\Delta^2}{4\alpha}$ gives $E_{\Gauss}(\alpha, T)^2 \le E_1(\alpha) E_3(\alpha, T) \le \frac{\Delta^2 r^2}{4v^2}$, contradicting $E_{\Gauss}(\alpha, T) > \frac{\Delta r}{2v}$.
+Conversely, choosing $T = r/v$ and $\alpha = \frac{\Delta v}{2r}$ gives $2\alpha T = \Delta < \mu v$ (since $\rho > 1$), so $\mu v t - \alpha t^2$ peaks on $[0, T]$ at the endpoint $t = T$, where $E_1 = E_2 = E_3 = \frac{\Delta r}{2v}$.
+Hence $E_{\Gauss}^* = \frac{\Delta r}{2v}$ for all $\rho > 1$.
+
+\emph{Case 2: $0 < \rho \le 1$.}
+Set $t_0 := \frac{\mu v}{2\alpha}$.
+\begin{itemize}[leftmargin=2em]
+\item If $T \ge t_0$, then $\max_{t \in [0, T]}(\mu v t - \alpha t^2) = \frac{(\mu v)^2}{4\alpha}$, so $E_3(\alpha, T) = \mu r - \frac{(\mu v)^2}{4\alpha}$.
+Since $\rho^2 E_1(\alpha) + E_3(\alpha, T) = \mu r$, we obtain $E_{\Gauss}(\alpha, T) \le \min(E_1(\alpha), E_3(\alpha, T)) \le \frac{\mu r}{1 + \rho^2}$.
+\item If $T < t_0$, set $x := \frac{2\alpha T}{\mu v} \in (0, 1)$.
+Then $\mu v t - \alpha t^2$ peaks on $[0, T]$ at $t = T$, giving $E_2(\alpha, T) = \alpha T^2 = \frac{x}{2}\mu v T$ and $E_3(\alpha, T) = \mu r - \bigl(1 - \frac{x}{2}\bigr)\mu v T$.
+Eliminating $\mu v T$ gives $\frac{2 - x}{x}\, E_2(\alpha, T) + E_3(\alpha, T) = \mu r$, whence
+\[
+E_{\Gauss}(\alpha, T) \le \min(E_2(\alpha, T), E_3(\alpha, T)) \le \frac{x}{2}\, \mu r < \frac{1}{2}\,\mu r \le \frac{\mu r}{1 + \rho^2},
+\]
+since $x < 1$ and $\rho \le 1$ implies $1 + \rho^2 \le 2$.
+\end{itemize}
+Conversely, choosing $\alpha = \frac{\Delta^2 + (\mu v)^2}{4\mu r}$ and $T = \frac{\Delta}{2\alpha} = \frac{2\mu r \Delta}{\Delta^2 + (\mu v)^2}$ gives $2\alpha T = \Delta \ge \mu v$ (since $\rho \le 1$), so $T \ge t_0$ and $E_1 = E_2 = E_3 = \frac{\mu r}{1 + \rho^2}$.
+This proves~\eqref{eq:gauss-barrier}.
+For the comparison between $\xi_{\HKNS} = (2\rho + 1)/\mu$ and $\xi_{\Gauss}^* = r/E_{\Gauss}^*$, on $\rho \ge 1$ we have $\xi_{\HKNS}/\xi_{\Gauss}^* = 1 + \frac{1}{2\rho} \le \frac{3}{2}$, whereas on $0 < \rho \le 1$ we have $\xi_{\HKNS}/\xi_{\Gauss}^* = \frac{2\rho + 1}{1 + \rho^2}$; with $\varphi = \frac{1 + \sqrt{5}}{2}$ and $\rho_\varphi = \varphi - 1 = \frac{\sqrt{5}-1}{2} \in (0, 1)$, the exact identity $\varphi(1 + \rho^2) - (2\rho + 1) = \varphi(\rho - \rho_\varphi)^2 \ge 0$ (verified symbolically in Layer~1) proves $\sup_{\rho > 0} \xi_{\HKNS}/\xi_{\Gauss}^* = \varphi$, attained uniquely at $\rho = \rho_\varphi$.
+Dividing $E_{\CCB}^* = \mu r/\sqrt{1 + \rho^2}$ by $E_{\Gauss}^*$ yields~\eqref{eq:gauss-ratio} immediately (integer dominance shadows verified in Lean~4 as \texttt{gaussian\_barrier\_small\_rho}, \texttt{gaussian\_barrier\_large\_rho}, and \texttt{gaussian\_barrier\_upper\_two}).
+\end{proof}
+
+\subsection{Lattice Klein--Gordon Exact Dispersion Bound and Saturation (Part (ii))}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpness}(ii)]
+Consider the 1D massive harmonic lattice (lattice Klein--Gordon chain) with Hamiltonian
+\[
+H_{\KG} = \frac{1}{2}\sum_{x \in \Z} \Bigl(p_x^2 + \Delta^2 q_x^2 + J^2 (q_{x+1} - q_x)^2\Bigr), \qquad \Delta, J > 0,
+\]
+whose single-particle dispersion is $\omega(k) = \sqrt{\Delta^2 + 4J^2\sin^2(k/2)} = \sqrt{\Delta^2 + 2J^2(1 - \cos k)}$ ($k \in [-\pi, \pi]$).
+For any complex momentum $k + i\mu$ ($\mu > 0$), write $\omega(k + i\mu)^2 = a + ib$ with
+\[
+a = \Delta^2 + 2J^2(1 - \cos k \cosh\mu), \qquad b = 2J^2 \sin k \sinh\mu.
+\]
+Using $(\operatorname{Im}\sqrt{a + ib})^2 = \frac{1}{2}(\sqrt{a^2 + b^2} - a)$ and the elementary mass-monotonicity inequality (if $a_2 \ge a_1$ then $\sqrt{a_2^2 + b^2} - a_2 \le \sqrt{a_1^2 + b^2} - a_1$, whose integer shadow is verified in Lean~4 as \texttt{kg\_imag\_part\_\allowbreak monotone\_in\_mass}), setting $\Delta = 0$ can only increase $|\operatorname{Im}\omega(k + i\mu)|$:
+\[
+\bigl|\operatorname{Im}\omega(k + i\mu)\bigr|
+\le \bigl|\operatorname{Im}\bigl(2J\sin((k + i\mu)/2)\bigr)\bigr|
+= \bigl|2J \cos(k/2)\sinh(\mu/2)\bigr|
+\le 2J \sinh(\mu/2)
+\]
+for all $k \in [-\pi, \pi]$.
+
+Now observe that both functions
+\[
+\cos(\omega(k) t) = \sum_{n=0}^\infty \frac{(-1)^n t^{2n}}{(2n)!}\,\omega(k)^{2n}, \qquad
+\frac{\sin(\omega(k) t)}{\omega(k)} = \sum_{n=0}^\infty \frac{(-1)^n t^{2n+1}}{(2n+1)!}\,\omega(k)^{2n},
+\]
+are \emph{entire} $2\pi$-periodic functions of $k \in \C$ (no branch cuts occur).
+Shifting the Fourier contour from $k \in [-\pi, \pi]$ to $k + i\mu$ ($\mu > 0$) in the exact commutators $[q_0(t), p_r] = \frac{i}{2\pi}\int_{-\pi}^{\pi} e^{ikr}\cos(\omega(k) t)\,\dd k$ and $[q_0(t), q_r] = -\frac{i}{2\pi}\int_{-\pi}^{\pi} e^{ikr}\frac{\sin(\omega(k) t)}{\omega(k)}\,\dd k$ therefore yields, for every $\mu > 0$ and every $t \in \R$,
+\begin{align*}
+\bigl|[q_0(t), p_r]\bigr| &\le \cosh\!\bigl(2J\sinh(\mu/2)\,|t|\bigr)\,e^{-\mu r}, \\
+\bigl|[q_0(t), q_r]\bigr| &\le \frac{\sinh\!\bigl(2J\sinh(\mu/2)\,|t|\bigr)}{2J\sinh(\mu/2)}\,e^{-\mu r},
+\end{align*}
+giving the Lieb--Robinson velocity upper bound $v_{\KG}(\mu) = \frac{2J}{\mu}\sinh(\mu/2)$.
+Because $[q_0(t), q_r]$ is a scalar multiple of the identity and $\sinh x \le e^x - 1$ for all $x \ge 0$, the Baker--Campbell--Hausdorff identity transfers the $[q_0(t), q_r]$ bound directly to bounded Weyl operators $A = e^{i\lambda q_0}$ and $B = e^{i\lambda q_r}$ ($\|A\| = \|B\| = 1$) in the exact form~\eqref{eq:lr-exp}:
+\[
+\bigl\|[e^{i\lambda q_0(t)}, e^{i\lambda q_r}]\bigr\|_{\op}
+= \bigl|e^{-\lambda^2 [q_0(t), q_r]} - 1\bigr|
+\le \lambda^2 \bigl|[q_0(t), q_r]\bigr|
+\le \frac{\lambda^2}{2J\sinh(\mu/2)}\,\bigl(e^{\mu v_{\KG}(\mu) |t|} - 1\bigr)\, e^{-\mu r}.
+\]
+
+Substituting $\mu v_{\KG}(\mu) = 2J\sinh(\mu/2)$ into Theorem~\ref{thm:pythagorean} gives
+\[
+\xi_{\opt}(\mu)^{-1} = \frac{\mu\Delta}{\sqrt{\Delta^2 + 4J^2\sinh^2(\mu/2)}}
+= \frac{\Delta/J}{\sqrt{\dfrac{\delta^2}{\mu^2} + \left(\dfrac{2\sinh(\mu/2)}{\mu}\right)^2}}, \qquad \delta := \frac{\Delta}{J}.
+\]
+To prove the two-sided asymptotic~\eqref{eq:kg-sat} as $\delta \to 0^+$, observe first that $\frac{2\sinh(\mu/2)}{\mu} \ge 1 + \frac{\mu^2}{24}$ for all $\mu > 0$, whence $\bigl(\frac{2\sinh(\mu/2)}{\mu}\bigr)^2 \ge 1 + \frac{\mu^2}{12}$.
+By AM--GM, $\frac{\delta^2}{\mu^2} + \frac{\mu^2}{12} \ge \frac{\delta}{\sqrt{3}}$ for every $\mu > 0$, yielding the uniform upper bound
+\[
+\sup_{\mu > 0} \xi_{\opt}(\mu)^{-1}
+\le \frac{\Delta/J}{\sqrt{1 + \delta/\sqrt{3}}}
+= \frac{\Delta}{J}\left(1 - \frac{\delta}{2\sqrt{3}} + O(\delta^2)\right).
+\]
+Conversely, evaluating at $\mu_* = 12^{1/4}\delta^{1/2}$ gives $\frac{\delta^2}{\mu_*^2} + \bigl(\frac{2\sinh(\mu_*/2)}{\mu_*}\bigr)^2 = 1 + \frac{\delta}{\sqrt{3}} + O(\delta^2)$, establishing the matching lower bound and hence~\eqref{eq:kg-sat}.
+Meanwhile, the exact ground-state two-point function $\langle q_0 q_r \rangle = \frac{1}{2\pi}\int_{-\pi}^{\pi} \frac{e^{ikr}}{2\omega(k)}\,\dd k$ (and the connected Weyl correlator $\langle e^{i\lambda q_0} e^{i\lambda q_r} \rangle_c = e^{-\lambda^2 \langle q_0^2 \rangle}(e^{-\lambda^2 \langle q_0 q_r \rangle} - 1) \sim -\lambda^2 e^{-\lambda^2 \langle q_0^2 \rangle}\langle q_0 q_r \rangle$) has nearest branch point at $k = i\kappa_{\KG}$ where $\Delta^2 - 4J^2\sinh^2(\kappa_{\KG}/2) = 0$, i.e.\ $\kappa_{\KG} = 2\arsinh(\Delta/(2J)) = \frac{\Delta}{J}(1 - \frac{1}{24}\delta^2 + \cdots)$.
+Hence $\lim_{\Delta/J \to 0^+} \frac{\sup_\mu \xi_{\opt}(\mu)^{-1}}{\kappa_{\KG}} = 1$, proving unconditionally that no universal clustering bound under~\eqref{eq:lr-exp} can improve $\xi_{\opt} \sim v/\Delta$ to $c v/\Delta$ with $c < 1$.
+In the continuum limit $a \to 0$ with $J = c/a$, $r = x/a$, and $\mu = \tilde{\mu} a$, we have $2J\sinh(\mu/2) \to c\tilde{\mu}$ for all $\tilde{\mu} > 0$, so letting $\tilde{\mu} \to \infty$ gives the physical-length decay rate $(a\xi_{\opt})^{-1} \to \Delta/c = \kappa_{\KG, \mathrm{cont}}$ identically.
+\end{proof}
+
+\subsection{1D Transverse-Field Ising Saturation and \texorpdfstring{$N=12$}{N=12} ED Benchmark (Part (iii))}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpness}(iii)]
+Under the Jordan--Wigner and Bogoliubov transformations~\cite{Pfeuty1970}, the paramagnetic 1D transverse-field Ising chain $H_{\TFIM} = -\sum_{j} (J\sigma_j^x \sigma_{j+1}^x + h\sigma_j^z)$ ($h > J > 0$) diagonalizes to free fermions with quasiparticle dispersion
+\[
+\varepsilon(k) = 2\sqrt{h^2 + J^2 - 2hJ\cos k}, \qquad \Delta = \varepsilon(0) = 2(h - J).
+\]
+Differentiating $\varepsilon(k)$ yields
+\[
+\bigl(\varepsilon'(k)\bigr)^2 = \frac{4 h^2 J^2 (1 - \cos^2 k)}{h^2 + J^2 - 2hJ\cos k}.
+\]
+Setting $c := \cos k \in [-1, 1]$ and differentiating with respect to $c$ shows that the unique maximum on $(-1, 1)$ occurs at $c_* = J/h \in (0, 1)$, where
+\[
+\bigl(\varepsilon'(k_*)\bigr)^2 = \frac{4 h^2 J^2 (1 - J^2/h^2)}{h^2 + J^2 - 2J^2} = \frac{4 J^2 (h^2 - J^2)}{h^2 - J^2} = 4J^2
+\]
+(certified symbolically in Layer~1), so $v_g = \max_k |\varepsilon'(k)| = 2J$ independently of $h > J$.
+Moreover, in momentum space the Bogoliubov--de Gennes (BdG) single-particle generator is the $2 \times 2$ matrix $h_{\mathrm{BdG}}(k) = 2(h - J\cos k)\sigma_z + 2J\sin k\,\sigma_y$, whose time evolution $e^{-i t h_{\mathrm{BdG}}(k)}$ is entire in $k \in \C$.
+At $k + i\mu$, its anti-Hermitian part $\operatorname{Im} h_{\mathrm{BdG}}(k + i\mu) = 2J\sinh\mu\,(\sin k\,\sigma_z + \cos k\,\sigma_y)$ has exact operator norm $2J\sinh\mu$ for all $k \in [-\pi, \pi]$ (verified symbolically in Layer~1), so contour shifting $k \mapsto k + i\mu$ yields $\|e^{-it h_{\mathrm{BdG}}(k + i\mu)}\|_{\op} \le e^{2J\sinh\mu\,|t|}$ and hence the free-fermion Lieb--Robinson velocity bound $v_{\mathrm{BdG}}(\mu) = \frac{2J}{\mu}\sinh\mu$ for all $\mu > 0$.
+In the paramagnetic phase $h > J$, the exact ground-state spin-spin correlation function $\langle \sigma_0^x \sigma_r^x \rangle$ (an odd Jordan--Wigner string observable) decays exponentially with exact rate $\kappa_{\TFIM} = \log(h/J) = \log(1 + \Delta/v_g)$~\cite{Pfeuty1970,BarouchMcCoy1971} (while the local even-fermion correlator $\langle \sigma_0^z \sigma_r^z \rangle_c$ decays as $2\kappa_{\TFIM}$).
+Consequently, $\lim_{\Delta/v_g \to 0^+} \frac{\kappa_{\TFIM}}{\Delta/v_g} = 1$, providing a solvable spin-chain benchmark complementing the unconditional sharpness proofs in parts~(ii) and~(iv).
+\end{proof}
+
+Table~\ref{tab:benchmarks} compares the exact correlation rates of both the 1D lattice Klein--Gordon model and the 1D TFIM (supplemented by $N=12$, $\dim\cH = 2^{12} = 4096$ periodic exact diagonalization in Layer~2) against $\sup_\mu \xi_{\opt}(\mu)^{-1}$ and $\sup_\mu \xi_{\HKNS}(\mu)^{-1}$.
+Across the benchmark range, our Pythagorean bound captures $81.9\%$ to $99.4\%$ of the exact lattice correlation rate, outperforming HKNS by $2.05\times$ to $2.236\times$ (approaching the exact theoretical ceiling $\sqrt{5} \approx 2.2361$).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Quantitative comparison of exact ground-state inverse correlation lengths against $\sup_\mu \xi_{\opt}(\mu)^{-1}$ (Theorem~\ref{thm:pythagorean}) and $\sup_\mu \xi_{\HKNS}(\mu)^{-1}$~\eqref{eq:hkns} for the 1D lattice Klein--Gordon chain ($v(\mu) = \frac{2J}{\mu}\sinh(\mu/2)$) and the 1D paramagnetic TFIM ($v_g = 2J$, $v(\mu) = v_g \frac{\sinh\mu}{\mu}$ for free Bogoliubov fermions, alongside $N=12$ periodic ED gaps on $\dim\cH = 4096$). All values are generated by \texttt{src/hp\_certify.py}.}
+\label{tab:benchmarks}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model / Parameter & $\kappa_{\mathrm{exact}}$ & $\sup_\mu \xi_{\opt}^{-1}$ & $\sup_\mu \xi_{\HKNS}^{-1}$ & $\xi_{\opt}^{-1}/\kappa_{\mathrm{exact}}$ & $\xi_{\opt}^{-1}/\xi_{\HKNS}^{-1}$ & $N=12$ ED Gap \\
+\midrule
+1D KG, $\Delta/J = 0.02$ & $0.020000$ & $0.019885$ & $0.009705$ & $99.43\%$ & $2.049\times$ & n/a \\
+1D KG, $\Delta/J = 0.10$ & $0.099958$ & $0.097217$ & $0.045906$ & $97.26\%$ & $2.118\times$ & n/a \\
+1D KG, $\Delta/J = 0.40$ & $0.397380$ & $0.359767$ & $0.163170$ & $90.53\%$ & $2.205\times$ & n/a \\
+1D KG, $\Delta/J = 1.00$ & $0.962424$ & $0.788328$ & $0.352552$ & $81.91\%$ & $2.236\times$ & n/a \\
+\midrule
+1D TFIM, $h/J = 1.2$ & $0.182322$ & $0.179884$ & $0.081585$ & $98.66\%$ & $2.205\times$ & $0.42810$ ($\Delta=0.4$) \\
+1D TFIM, $h/J = 1.5$ & $0.405465$ & $0.394164$ & $0.176276$ & $97.21\%$ & $2.236\times$ & $1.00303$ ($\Delta=1.0$) \\
+1D TFIM, $h/J = 2.0$ & $0.693147$ & $0.662743$ & $0.299622$ & $95.61\%$ & $2.212\times$ & $2.00014$ ($\Delta=2.0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Abstract Wightman--Bessel Extremality (Part (iv))}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpness}(iv)]
+Fix $\Delta, v > 0$ and a smearing width $\varepsilon > 0$.
+Let $\varphi_\varepsilon(x) := \frac{1}{\varepsilon}\bigl(1 - \frac{|x|}{\varepsilon}\bigr)_+$ be the nonnegative unit-mass triangular mollifier supported in $[-\varepsilon, \varepsilon]$, whose Fourier transform is $\widehat{\varphi}_\varepsilon(k) = \bigl(\frac{\sin(\varepsilon k/2)}{\varepsilon k/2}\bigr)^2 \ge 0$.
+For any $T_0 > 2\varepsilon/v$, consider the spatially smeared $(1+1)$D massive Klein--Gordon Wightman two-point function at spatial separation $r_0 := v T_0$:
+\[
+W_{T_0,\varepsilon}(z) := \frac{1}{2\pi}\int_{-\infty}^{\infty} |\widehat{\varphi}_\varepsilon(k)|^2\, \frac{e^{-i\omega(k) z + i k v T_0}}{2\omega(k)}\,\dd k \qquad (\operatorname{Im} z \le 0),
+\]
+where $\omega(k) = \sqrt{\Delta^2 + v^2 k^2} \ge \Delta$.
+Because $|\widehat{\varphi}_\varepsilon(k)|^2 / (2\omega(k)) \in L^1(\R)$, the normalization constant $Z_\varepsilon := \frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{|\widehat{\varphi}_\varepsilon(k)|^2}{2\omega(k)}\,\dd k$ is strictly finite and positive, independent of $T_0$.
+Define the normalized pair
+\[
+F_+(z) := \frac{W_{T_0,\varepsilon}(z)}{Z_\varepsilon} \quad (\operatorname{Im} z \le 0), \qquad
+F_-(z) := \frac{W_{T_0,\varepsilon}(-z)}{Z_\varepsilon} \quad (\operatorname{Im} z \ge 0).
+\]
+Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item Both $F_+$ and $F_-$ have spectral support in $[\Delta, \infty)$ with Hilbert-space excitation amplitudes $M_+ = M_- = 1$ (hence spectral total variation $\|\mu_\pm\|_{\mathrm{TV}} \le 1$), since $W_{T_0, \varepsilon}(z) = \langle \Omega | \phi(\varphi_\varepsilon) e^{-i H_{\mathrm{KG}} z} \phi(\varphi_\varepsilon(\cdot - v T_0)) | \Omega \rangle$ and $\|\phi(\varphi_\varepsilon)\Omega\|^2 = Z_\varepsilon$.
+\item By Einstein causality of the $(1+1)$D Klein--Gordon field and the fact that $\operatorname{supp}\varphi_\varepsilon \subset [-\varepsilon, \varepsilon]$ and $\operatorname{supp}\varphi_\varepsilon(\cdot - vT_0) \subset [vT_0 - \varepsilon, vT_0 + \varepsilon]$ are separated by distance $vT_0 - 2\varepsilon = v T$ where $T := T_0 - 2\varepsilon/v > 0$, we have $F_+(t) = F_-(t)$ identically for all $t \in (-T, T)$.
+\item At $z = 0$, the exact Bessel identity $\frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{e^{ikx}}{2\sqrt{\Delta^2 + v^2 k^2}}\,\dd k = \frac{1}{2\pi v} K_0(\frac{\Delta}{v}|x|)$ and Parseval's identity give
+\[
+W_{T_0,\varepsilon}(0) = \int_{-\varepsilon}^{\varepsilon}\int_{-\varepsilon}^{\varepsilon} \varphi_\varepsilon(x)\varphi_\varepsilon(y)\,\frac{1}{2\pi v} K_0\!\left(\frac{\Delta}{v}|v T_0 + x - y|\right)\dd x\,\dd y.
+\]
+Since $\varphi_\varepsilon \ge 0$, $\int \varphi_\varepsilon = 1$, $K_0$ is positive and strictly decreasing on $(0, \infty)$, and $|vT_0 + x - y| \le vT_0 + 2\varepsilon = v(T + 4\varepsilon/v)$, we obtain
+\[
+F_+(0) \ge \frac{1}{2\pi v Z_\varepsilon}\, K_0\!\bigl(\Delta(T + 4\varepsilon/v)\bigr).
+\]
+\end{enumerate}
+For every $u \ge 1$, the elementary bound $\cosh s \le 1 + s^2$ on $[0, 1]$ gives
+\[
+K_0(u) = \int_0^\infty e^{-u\cosh s}\,\dd s
+\ge \int_0^1 e^{-u(1 + s^2)}\,\dd s
+= \frac{e^{-u}}{\sqrt{u}} \int_0^{\sqrt{u}} e^{-y^2}\,\dd y
+\ge \frac{e^{-u}}{\sqrt{u}} \int_0^1 e^{-y^2}\,\dd y
+> \frac{e^{-u}}{2\sqrt{u}}.
+\]
+Therefore, fixing any $\varepsilon > 0$ (e.g.\ $\varepsilon = v/(4\Delta)$) and letting $T \to \infty$ yields
+\[
+\frac{-\log F_+(0)}{\Delta T} \le 1 + \frac{4\varepsilon}{v T} + \frac{\log\bigl(4\pi v Z_\varepsilon \sqrt{\Delta(T + 4\varepsilon/v)}\bigr)}{\Delta T}
+= 1 + O\!\left(\frac{\log(\Delta T)}{\Delta T}\right) \xrightarrow{T \to \infty} 1,
+\]
+proving~\eqref{eq:wightman-ext}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:spacetime}: Minkowski Spacetime Light-Cone Clustering}
+\label{sec:spacetime}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spacetime}]
+With $v_{\eff} = \sqrt{v^2 + (\Delta/\mu)^2}$ and $T_* = \frac{\mu r}{\sqrt{\Delta^2 + (\mu v)^2}} = \frac{r}{v_{\eff}}$, direct algebra (integer polynomial shadow verified in Lean~4 as \texttt{minkowski\_effective\_velocity\_sq}) gives for every $s \in (-T_*, T_*)$:
+\[
+\Delta \sqrt{T_*^2 - s^2} = \frac{\Delta}{v_{\eff}}\sqrt{r^2 - v_{\eff}^2 s^2}.
+\]
+Furthermore, for every $u \in [-T_*, T_*]$, the Cauchy--Schwarz inequality (integer shadow verified in Lean~4 as \texttt{minkowski\_spacetime\_cauchy\_schwarz}) gives
+\begin{equation}
+\label{eq:spacetime-cs}
+\Delta \sqrt{T_*^2 - u^2} + \mu v |u|
+\le \sqrt{\Delta^2 + (\mu v)^2}\, \sqrt{(T_*^2 - u^2) + u^2}
+= T_*\sqrt{\Delta^2 + (\mu v)^2} = \mu r.
+\end{equation}
+In particular, writing $h(u) := g(u) e^{\Delta \sqrt{T_*^2 - u^2}}$, the hypothesis~\eqref{eq:lr-spacetime} together with~\eqref{eq:spacetime-cs} implies the uniform pointwise bound
+\begin{equation}
+\label{eq:h-unif}
+|h(u)| \le C_0 \|A\|\|B\|\, e^{\Delta \sqrt{T_*^2 - u^2} + \mu v |u| - \mu r} \le C_0 \|A\|\|B\| \qquad \forall\, u \in [-T_*, T_*],
+\end{equation}
+and for all $u \in (-T_*, T_*)$,
+\begin{equation}
+\label{eq:hprime-unif}
+|h'(u)| = \left|\left(g'(u) - \frac{\Delta u}{\sqrt{T_*^2 - u^2}}\, g(u)\right) e^{\Delta\sqrt{T_*^2 - u^2}}\right|
+\le \left(C_1 + \frac{\Delta T_*}{\sqrt{T_*^2 - u^2}}\, C_0\right) \|A\|\|B\|.
+\end{equation}
+
+Now apply Proposition~\ref{prop:master}(ii) at $T = T_*$ and split $[-T_*, T_*]$ into the symmetric neighborhood $J_\delta := [s - \delta, s + \delta]$ and its complement $J_\delta^c := [-T_*, T_*] \setminus J_\delta$, where $\delta := \frac{1}{2}(T_* - |s|) > 0$.
+Note that $J_\delta \subset (-T_*, T_*)$ and for every $u \in J_\delta$ we have $T_* - |u| \ge \delta = \frac{1}{2}(T_* - |s|)$ and $T_* + |u| \ge T_* \ge \frac{1}{2}(T_* + |s|)$, whence
+\begin{equation}
+\label{eq:sq-half}
+\sqrt{T_*^2 - u^2} = \sqrt{(T_* - |u|)(T_* + |u|)} \ge \frac{1}{2}\sqrt{T_*^2 - s^2} \qquad \forall\, u \in J_\delta.
+\end{equation}
+We bound the two parts of $\int_{-T_*}^{T_*} \frac{h(t) - h(s)}{(t - s)\sqrt{T_*^2 - t^2}}\,\dd t$ separately:
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Near-pole interval $J_\delta$:} By the mean-value theorem,~\eqref{eq:hprime-unif}, and~\eqref{eq:sq-half}, for all $t \in J_\delta \setminus \{s\}$,
+\[
+\left|\frac{h(t) - h(s)}{t - s}\right| \le \sup_{u \in J_\delta} |h'(u)|
+\le \left(C_1 + \frac{2\Delta T_*}{\sqrt{T_*^2 - s^2}}\, C_0\right) \|A\|\|B\|.
+\]
+Using $(T_*^2 - t^2)^{-1/2} \le 2(T_*^2 - s^2)^{-1/2}$ on $J_\delta$ (length $2\delta$) yields
+\[
+\int_{J_\delta} \frac{|h(t) - h(s)|}{|t - s|\sqrt{T_*^2 - t^2}}\,\dd t
+\le \frac{4\delta}{\sqrt{T_*^2 - s^2}}\left(C_1 + \frac{2\Delta T_*}{\sqrt{T_*^2 - s^2}}\, C_0\right) \|A\|\|B\|.
+\]
+\item \textbf{Exterior interval $J_\delta^c$:} Here $|t - s| \ge \delta$ and $|h(t) - h(s)| \le 2 C_0 \|A\|\|B\|$ by~\eqref{eq:h-unif}, so
+\[
+\int_{J_\delta^c} \frac{|h(t) - h(s)|}{|t - s|\sqrt{T_*^2 - t^2}}\,\dd t
+\le \frac{2 C_0 \|A\|\|B\|}{\delta}\int_{-T_*}^{T_*} \frac{\dd t}{\sqrt{T_*^2 - t^2}}
+= \frac{2\pi C_0 \|A\|\|B\|}{\delta}.
+\]
+\end{itemize}
+Multiplying the sum of both contributions by $\frac{\sqrt{T_*^2 - s^2}}{2\pi}\, e^{-\Delta\sqrt{T_*^2 - s^2}}$ and substituting into~\eqref{eq:master-s} proves~\eqref{eq:thm3-bound}.
+In the relativistic limit $g(t) \equiv 0$ on $(-r/c, r/c)$, choosing $T = r/c$ in~\eqref{eq:master-s} eliminates the interior integral identically and yields $|\cC_{\sym}(A(s), B)| \le M_{\avg} \exp(-\frac{\Delta}{c}\sqrt{r^2 - c^2 s^2})$.
+\end{proof}
+
+Table~\ref{tab:spacetime} gives a numerical illustration of the hyperbolic spacetime behavior of Theorem~\ref{thm:spacetime}, displaying the (unbounded, unnormalized) two-point function $|G_{\KG}(s, 16)| = |\langle q_0(s) q_{16} \rangle|$ of the 1D lattice Klein--Gordon model ($\Delta = 0.4$, $J = 1$, $\mu = 0.6$) alongside the exponential envelope $\exp(-\frac{\Delta}{v_{\eff}}\sqrt{r^2 - v_{\eff}^2 s^2})$ (omitting prefactors) and the continuum $(1+1)$D Wightman propagator $K_0(\Delta\sqrt{r^2 - s^2})/(2\pi)$ (evaluated at $c = 1$, whereas $v_{\eff} \approx 1.214$).
+
+\begin{table}[ht]
+\centering
+\caption{Numerical illustration of unequal-time decay on the 1D lattice Klein--Gordon chain at $r = 16$ ($\Delta = 0.4$, $J = 1$, $\mu = 0.6$, $v_{\eff} \approx 1.214$, $T_* \approx 13.175$) compared against the Minkowski--Pythagorean exponential envelope $\exp(-\frac{\Delta}{v_{\eff}}\sqrt{r^2 - v_{\eff}^2 s^2})$ of Theorem~\ref{thm:spacetime} (without prefactors) and the continuum $(1+1)$D Wightman--Bessel propagator $K_0(\Delta\sqrt{r^2 - s^2})/(2\pi)$ at $c = 1$. Values generated by \texttt{src/hp\_certify.py}.}
+\label{tab:spacetime}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$s / T_*$ & $s$ & Lattice $|G_{\KG}(s, 16)|$ & Minkowski--Pythag.\ Env. & Continuum $\frac{1}{2\pi} K_0$ \\
+\midrule
+$0.00$ & $0.000$ & $1.327 \times 10^{-4}$ & $5.143 \times 10^{-3}$ & $1.286 \times 10^{-4}$ \\
+$0.30$ & $3.953$ & $1.652 \times 10^{-4}$ & $6.557 \times 10^{-3}$ & $1.593 \times 10^{-4}$ \\
+$0.60$ & $7.905$ & $3.392 \times 10^{-4}$ & $1.476 \times 10^{-2}$ & $3.174 \times 10^{-4}$ \\
+$0.85$ & $11.199$ & $1.156 \times 10^{-3}$ & $6.228 \times 10^{-2}$ & $9.417 \times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:longrange}: Long-Range Power-Law and Stretched-Exponential Clustering}
+\label{sec:longrange}
+
+\begin{proof}[Proof of Theorem~\ref{thm:longrange}]
+\emph{Part (i) (Exponential-cone algebraic tail).}
+Rewrite $(1 + r)^{-\alpha} = e^{-R_\alpha}$ with $R_\alpha := \alpha\log(1 + r) > 0$.
+The Lieb--Robinson hypothesis $\|[A(t), B]\|_{\op} \le C\|A\|\|B\|(e^{v|t|} - 1)e^{-R_\alpha}$ has the exact form~\eqref{eq:lr-exp} with parameters $(\tilde{\mu}, \tilde{v}, \tilde{r}) = (1, v, R_\alpha)$, so $\rho_1 = v/\Delta$ and $R = R_\alpha$.
+Applying Theorem~\ref{thm:pythagorean} directly with $T_* = R_\alpha / \sqrt{\Delta^2 + v^2}$ gives
+\[
+e^{-\Delta T_*} = \exp\!\left(-\frac{\Delta}{\sqrt{\Delta^2 + v^2}}\,\alpha\log(1 + r)\right) = (1 + r)^{-\alpha_{\eff}},
+\qquad \alpha_{\eff} = \frac{\Delta}{\sqrt{\Delta^2 + v^2}}\,\alpha,
+\]
+and prefactor $M_{\avg} + C\|A\|\|B\|\,\Psi(\rho_1, R_\alpha)$, proving~\eqref{eq:thm4a}.
+The exact gain identity $5(\Delta^2 + v^2) - (\Delta + 2v)^2 = (v - 2\Delta)^2 \ge 0$ (integer shadow verified in Lean~4 as \texttt{long\_range\_exponent\_dominance} and \texttt{long\_range\_gain\_sharp\_sqrt5}) proves $1 < \alpha_{\eff}/\alpha_{\mathrm{HK}} \le \sqrt{5}$ with unique attainment at $v = 2\Delta$ and limit $2$ as $\Delta/v \to 0$.
+
+\emph{Part (ii) (Linear-cone algebraic tail).}
+Choose $T := T_{\log} = \frac{\alpha}{\Delta}\log r \le r/v_{\LR}$ in Proposition~\ref{prop:master}(i).
+Then $e^{-\Delta T} = r^{-\alpha}$, and on $[-T, T]$ we have $\frac{|\langle \psi | [A(t), B] | \psi \rangle|}{|t|} \le C\|A\|\|B\|\,|t|^{\gamma - 1} r^{-\alpha}$ (integrable at $t = 0$ since $\gamma \ge 1$).
+Substituting $t = T\sin\theta$ ($\theta \in [0, \pi/2]$) into~\eqref{eq:master-s0} and using $\sin\theta \le \theta$ and Lemma~\ref{lem:cos-parabola} ($1 - \cos\theta \ge \frac{4}{\pi^2}\theta^2$) gives
+\begin{align*}
+\bigl|\cC_{\sym}(A, B)\bigr|
+&\le M_{\avg}\, r^{-\alpha} + \frac{C\|A\|\|B\|}{\pi}\, T^\gamma r^{-\alpha} \int_0^{\pi/2} (\sin\theta)^{\gamma - 1} e^{-\Delta T(1 - \cos\theta)}\,\dd\theta \\
+&\le M_{\avg}\, r^{-\alpha} + \frac{C\|A\|\|B\|}{\pi}\, T^\gamma r^{-\alpha} \int_0^{\infty} \theta^{\gamma - 1} e^{-\frac{4\Delta T}{\pi^2}\theta^2}\,\dd\theta.
+\end{align*}
+Changing variables to $y = \frac{4\Delta T}{\pi^2}\theta^2$ evaluates the integral exactly to $\frac{1}{2}\Gamma(\gamma/2)\bigl(\frac{\pi^2}{4\Delta T}\bigr)^{\gamma/2}$.
+Since $T^\gamma (\Delta T)^{-\gamma/2} = \Delta^{-\gamma/2} T^{\gamma/2} = \Delta^{-\gamma}(\alpha\log r)^{\gamma/2}$, this proves~\eqref{eq:thm4b}.
+
+\emph{Part (iii) (Stretched-exponential interactions).}
+Substituting $R := \mu r^\eta$ and $(\tilde{\mu}, \tilde{v}, \tilde{r}) = (1, v, \mu r^\eta)$ into Theorem~\ref{thm:pythagorean} immediately yields~\eqref{eq:thm4c}.
+\end{proof}
+
+As a numerical illustration of the $r^{-\alpha}$ scaling targeted by Theorem~\ref{thm:longrange}(ii), Layer~2 evaluates the exact ground-state two-point correlator $G_{AB}(r)$ of a gapped two-band 1D fermionic chain ($N = 256$ sites, Bloch Hamiltonian $H(k) = \Delta\sigma_z + J f_\alpha(k)\sigma_x$ with $f_\alpha(k) = 2\sum_{r=1}^{N/2-1} r^{-\alpha}\cos(kr)$, $\Delta = 3$, $J = 0.25$; we do not verify the linear-cone hypothesis $|t|^\gamma r^{-\alpha}$ for this model here).
+Between $r = 16$ and $r = 32$, the empirical decay exponents $-\log_2(|G_{AB}(32)|/|G_{AB}(16)|)$ are $2.4945$ ($\alpha = 2.5$), $2.9935$ ($\alpha = 3.0$), and $3.9936$ ($\alpha = 4.0$), matching the algebraic decay power $\alpha$ of the hopping amplitude.
+
+\section{Four-Layer Verification, Lean~4.36.0 Formalization, and Honest Scope}
+\label{sec:verification}
+
+Every algebraic identity, interval estimate, and many-body benchmark in this work is backed by an open-source MIT repository at \url{https://github.com/lluiseriksson/pythagorean-exponential-clustering-lean4} (tag \texttt{v1.0.0}) verified by four independent automated layers under continuous integration:
+
+\begin{enumerate}[label=\textbf{Layer \arabic*.},leftmargin=4.2em]
+\item \textbf{Zero-float symbolic certification (\texttt{src/verify\_zero\_float.py}).} Self-audits its own Python AST to enforce $\mathrm{AST} = (0, 0, 0)$ (zero floating-point literals, zero \texttt{float}/\texttt{evalf} calls, zero numeric-float module imports), verifies $8$ core symbolic and exact rational identities in SymPy and \texttt{fractions.Fraction} (Carleman identity, Pythagorean balance, $\sqrt{5}$ defect at $\rho = 2$, both regimes of the Gaussian--Hardy barrier and its golden-ratio peak $\varphi$ over HKNS, tail antiderivative $\Phi'(u)$, Minkowski effective-velocity identity, long-range $\sqrt{5}$ defect, and TFIM group velocity plus BdG imaginary-part norm $2J\sinh\mu$), and enforces bit-exact agreement against the committed certificate via \texttt{--check}.
+\item \textbf{75-digit interval and exact many-body certification (\texttt{src/hp\_certify.py}).} Certifies Lemma~\ref{lem:cos-parabola} over $400$ boxes in 75-digit \texttt{mpmath.iv} interval arithmetic, verifies the complex Cauchy--Carleman--Bessel contour identity~\eqref{eq:eta-limit} at $s \in \{0, 0.7, -1.1\}$ to errors $< 1.7 \times 10^{-27}$ (and tail integral~\eqref{eq:tail-exact} to $0.0$ error at 55 digits), performs a numerical validity check confirming $I_{\mathrm{exact}}/e^{-r/\xi_{\opt}} \le \Psi(\rho, R)$ and 75-digit gain enclosures across a parameter grid, executes $N=12$ ($\dim\cH = 4096$) periodic exact diagonalization of 1D TFIM, runs the 1D lattice Klein--Gordon and $N=256$ long-range illustrations, and enforces bit-exact agreement against the committed certificate via \texttt{--check}.
+\item \textbf{Standalone pure-\texttt{Init} Lean~4.36.0 integer shadows.} The Lean module \nolinkurl{lean/PythagoreanClustering/CoreAlgebra.lean} builds cleanly under \texttt{lake build --wfail} with zero external dependencies (zero Mathlib) and zero trusted-kernel escapes (zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}). All $22$ universally quantified integer theorems (from \nolinkurl{carleman_realpart_identity} through \nolinkurl{kg_imag_part_monotone_in_mass}) are audited by \nolinkurl{lean/check_axioms.py} and depend strictly on $\{\texttt{propext}, \texttt{Quot.sound}\}$.
+\item \textbf{Deterministic and adversarial test suite.} The file \texttt{tests/\allowbreak test\_pythagorean\_\allowbreak clustering.py} runs eight deterministic \texttt{pytest -v -W error} checks re-executing Layers~1 and~2 in \texttt{--check} mode without \texttt{-O}, performing adversarial grid searches over $(\alpha, T)$ to confirm the exact piecewise Gaussian--Hardy barrier in both $\rho \le 1$ and $\rho > 1$, and verifying exact $c_0$ cancellation, finite Hilbert transform vanishing, and the sharpened Corollary~\ref{cor:band} / Theorem~\ref{thm:longrange}(ii) integral bounds.
+\end{enumerate}
+
+\begin{remark}[Honest Scope and Methodological Boundaries]
+\label{rem:scope}
+To keep the formal-versus-analytic boundary completely transparent, three limitations are noted explicitly:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Scope of Lean~4 verification:} The standalone pure-\texttt{Init} Lean~4.36.0 development formally proves integer-arithmetic shadows of the $22$ homogeneous polynomial identities and dominance inequalities (over $\Z$). Polynomial identities transfer identically to $\R$, and homogeneous polynomial inequalities transfer to $\mathbb{Q}_{>0}$ upon clearing common denominators; non-polynomial bounds (such as $u - |\tau| \le T^2/R$, Lemma~\ref{lem:cos-parabola}, the supremum characterization of $E_{\Gauss}^*$, and the complex-analytic residue, Poisson-kernel, and dominated-convergence arguments of Proposition~\ref{prop:master}) are proved analytically in Sections~\ref{sec:contour}--\ref{sec:longrange} and cross-checked in Layers~1 and~2.
+\item \emph{Frustration-free quadratic gap scaling:} When $H = \sum_j P_j$ is frustration-free with positive local projectors $P_j \ge 0$, Gosset and Huang~\cite{GossetHuang2016} achieve the stronger quadratic scaling $\xi = O(\Delta^{-1/2})$ via Chebyshev polynomials of $H$. That speedup requires frustration-freeness ($H \ge 0$ with $E_0 = 0$) and does not hold for general (frustrated) gapped Hamiltonians, where $\xi \sim v/\Delta$ is sharp (Theorem~\ref{thm:sharpness}(ii),(iv)).
+\item \emph{Degenerate ground spaces at $s \neq 0$:} Whereas equal-time clustering (Theorem~\ref{thm:pythagorean} and Theorem~\ref{thm:longrange}) requires no assumption on $c_0 = \langle \psi | (A P_0 B - B P_0 A) | \psi \rangle$ because $c_0$ cancels identically by oddness at $s = 0$, the unequal-time Minkowski bound (Theorem~\ref{thm:spacetime}) requires $c_0 = 0$. This holds automatically for unique ground states and under exact local indistinguishability ($P_0 A P_0 \propto P_0$); on a finite torus of linear size $L$ with approximate topological indistinguishability $\|P_0 A P_0 - a P_0\|_{\op} = O(e^{-L/\xi_0})$, one has $|c_0| = O(e^{-L/\xi_0})$, which introduces an additive finite-size floor of the same exponential order.
+\end{enumerate}
+\end{remark}
+
+\section*{Disclosure}
+This manuscript was authored by Lluis Eriksson using Google Antigravity AI research tooling for mathematical exploration, symbolic and interval computation, Lean~4 formalization, and manuscript preparation. All theorems, proofs, and software artifacts were audited and verified through the four-layer CI pipeline documented in Section~\ref{sec:verification}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BarouchMcCoy1971}
+E.~Barouch and B.~M.~McCoy,
+\emph{Statistical mechanics of the XY model. II. Spin-correlation functions},
+Phys.\ Rev.\ A \textbf{3} (1971), 786--804.
+
+\bibitem{ChenLucasYin2023}
+C.-F.~Chen, A.~Lucas, and C.~Yin,
+\emph{Speed limits and locality in many-body quantum dynamics},
+Rep.\ Prog.\ Phys.\ \textbf{86} (2023), 116001.
+
+\bibitem{FossFeig2015}
+M.~Foss-Feig, Z.-X.~Gong, C.~W.~Clark, and A.~V.~Gorshkov,
+\emph{Nearly linear light cones in long-range interacting quantum systems},
+Phys.\ Rev.\ Lett.\ \textbf{114} (2015), 157201.
+
+\bibitem{Fredenhagen1985}
+K.~Fredenhagen,
+\emph{A remark on the cluster theorem},
+Commun.\ Math.\ Phys.\ \textbf{97} (1985), 461--463.
+
+\bibitem{GossetHuang2016}
+D.~Gosset and Y.~Huang,
+\emph{Correlation length versus gap in frustration-free systems},
+Phys.\ Rev.\ Lett.\ \textbf{116} (2016), 097202.
+
+\bibitem{Hastings2004}
+M.~B.~Hastings,
+\emph{Lieb--Schultz--Mattis in higher dimensions},
+Phys.\ Rev.\ B \textbf{69} (2004), 104431.
+
+\bibitem{Hastings2010}
+M.~B.~Hastings,
+\emph{Locality in quantum systems},
+in Quantum Theory from Small to Large Scales, Lecture Notes of the Les Houches Summer School, Vol.~95, Oxford University Press (2012), arXiv:1008.5137.
+
+\bibitem{HastingsKoma2006}
+M.~B.~Hastings and T.~Koma,
+\emph{Spectral gap and exponential decay of correlations},
+Commun.\ Math.\ Phys.\ \textbf{265} (2006), 781--804.
+
+\bibitem{KuwaharaSaito2020}
+T.~Kuwahara and K.~Saito,
+\emph{Strictly linear light cones in long-range interacting systems of arbitrary dimensions},
+Phys.\ Rev.\ X \textbf{10} (2020), 031010.
+
+\bibitem{LiebRobinson1972}
+E.~H.~Lieb and D.~W.~Robinson,
+\emph{The finite group velocity of quantum spin systems},
+Commun.\ Math.\ Phys.\ \textbf{28} (1972), 251--257.
+
+\bibitem{NachtergaeleOgataSims2006}
+B.~Nachtergaele, Y.~Ogata, and R.~Sims,
+\emph{Propagation of correlations in quantum lattice systems},
+J.\ Stat.\ Phys.\ \textbf{124} (2006), 1--13.
+
+\bibitem{NachtergaeleSims2006}
+B.~Nachtergaele and R.~Sims,
+\emph{Lieb--Robinson bounds and the exponential clustering theorem},
+Commun.\ Math.\ Phys.\ \textbf{265} (2006), 119--130.
+
+\bibitem{NachtergaeleSims2010}
+B.~Nachtergaele and R.~Sims,
+\emph{Much ado about something: Why Lieb--Robinson bounds are useful},
+IAMP News Bull.\ (2010), 22--29.
+
+\bibitem{NachtergaeleSimsYoung2019}
+B.~Nachtergaele, R.~Sims, and A.~Young,
+\emph{Quasi-locality bounds for quantum lattice systems. I. Lieb--Robinson bounds, quasi-local maps, and spectral flow automorphisms},
+J.\ Math.\ Phys.\ \textbf{60} (2019), 061101.
+
+\bibitem{Pfeuty1970}
+P.~Pfeuty,
+\emph{The one-dimensional Ising model with a transverse field},
+Ann.\ Phys.\ \textbf{57} (1970), 79--90.
+
+\bibitem{Tran2020}
+M.~C.~Tran, C.-F.~Chen, A.~Ehrenberg, A.~Y.~Guo, A.~Deshpande, Y.~Hong, Z.-X.~Gong, A.~V.~Gorshkov, and A.~Lucas,
+\emph{Hierarchy of linear light cones with long-range interactions},
+Phys.\ Rev.\ X \textbf{10} (2020), 031009.
+
+\bibitem{WangHazzard2020}
+Z.~Wang and K.~R.~A.~Hazzard,
+\emph{Tightening the Lieb--Robinson bound in locally interacting systems},
+PRX Quantum \textbf{1} (2020), 010303.
+
+\end{thebibliography}
+
+\end{document}

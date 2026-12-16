@@ -1,0 +1,47 @@
+{
+  "ast_audit": [
+    0,
+    0,
+    0
+  ],
+  "gaussian_limit_gain_sq": "4",
+  "opt_gauss_over_hkns_peak": "(1 + sqrt(5))/2 at rho = (sqrt(5) - 1)/2",
+  "peak_hkns_gain_rho": "2",
+  "peak_hkns_gain_sq": "5",
+  "rational_grid_checks": [
+    {
+      "hkns_over_pythag_sq": "36/17",
+      "pythag_over_opt_gauss_sq": "17/16",
+      "rho": "1/4"
+    },
+    {
+      "hkns_over_pythag_sq": "16/5",
+      "pythag_over_opt_gauss_sq": "5/4",
+      "rho": "1/2"
+    },
+    {
+      "hkns_over_pythag_sq": "9/2",
+      "pythag_over_opt_gauss_sq": "2/1",
+      "rho": "1/1"
+    },
+    {
+      "hkns_over_pythag_sq": "5/1",
+      "pythag_over_opt_gauss_sq": "16/5",
+      "rho": "2/1"
+    },
+    {
+      "hkns_over_pythag_sq": "121/26",
+      "pythag_over_opt_gauss_sq": "50/13",
+      "rho": "5/1"
+    },
+    {
+      "hkns_over_pythag_sq": "441/101",
+      "pythag_over_opt_gauss_sq": "400/101",
+      "rho": "10/1"
+    }
+  ],
+  "status": "PASS",
+  "symbolic_identities_verified": 8,
+  "tfim_bdg_im_norm": "2*J*sinh(mu)",
+  "tfim_exact_group_velocity_sq": "4*J^2"
+}

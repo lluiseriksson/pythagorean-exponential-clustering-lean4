@@ -1,0 +1,45 @@
+name: Four-Layer Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python verification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy mpmath sympy pytest
+
+      - name: Layer 1 - Zero-float exact symbolic and rational certification (--check)
+        run: python src/verify_zero_float.py --check
+
+      - name: Layer 2 - 75-dps interval and quantum many-body certification (--check)
+        run: python src/hp_certify.py --check
+
+      - name: Verify committed certificates unchanged
+        run: git diff --exit-code certificates/
+
+      - name: Layer 4 - Deterministic symbolic, adversarial, and regression suite
+        run: pytest -v -W error tests/test_pythagorean_clustering.py
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Layer 3 - Pure-Init Lean 4.36.0 build (--wfail) and axiom audit
+        run: |
+          cd lean
+          lake build --wfail
+          python check_axioms.py

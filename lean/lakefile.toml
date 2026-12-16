@@ -1,0 +1,7 @@
+name = "pythagorean_clustering"
+version = "1.0.0"
+defaultTargets = ["PythagoreanClustering"]
+
+[[lean_lib]]
+name = "PythagoreanClustering"
+moreLeanArgs = ["-DwarningAsError=true"]
